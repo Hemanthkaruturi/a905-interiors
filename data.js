@@ -14,7 +14,7 @@ vendors: {
   dlife:    {name:"DLIFE Interiors", short:"DLIFE", contact:"Dippta Saha", date:"13 Dec 2026", total:1743386, gst:0.18, /* added on top; the other vendors' prices include GST, as the owner confirmed */ file:"01 DLIFE Interiors Quote 13-Dec-2026.pdf", type:"Factory-made, national company", core:"Fibreboard, with some plywood and PVC board"},
   elevated: {name:"Elevated Interio", short:"Elevated", contact:"Sunil Kumar", date:"Dec 2026", total:2029110, /* PDF prints 20,79,110; 50,000 is paid separately by the owner and left out */ file:"02 Sunil Kumar Quote Dec-2026.pdf", type:"Local contractor", core:"710 BWP plywood, veneer finish"},
   william:  {name:"William Designs", short:"William", contact:"No name or number on quote", date:"26 Dec 2026", total:1923300, file:"06 Fourth Vendor Quote 26-Dec-2026.pdf", type:"Local design firm", core:"710 BWP plywood, 16 mm, laminate finish"},
-  greenview:{name:"Greenview Interiors", short:"Greenview", contact:"Sudarshan Reddy", date:"18 and 25 Dec 2026", total:1740640, /* 15,28,640 (file 04) + 2,12,000 (file 05). File 03 is the older version of 04 and is not counted. */ file:"04 Greenview Interiors Revised Quote 18-Dec-2026.pdf, and 05 Misc Works Quote for paint, stone, wiring and lights", type:"Local design firm", core:"710 marine plywood, 19 mm, laminate finish"}
+  greenview:{name:"Greenview Interiors", short:"Greenview", contact:"Sudarshan Reddy", date:"25 and 27 Dec 2026", total:1810580, /* 15,98,580 (27 Dec revision) + 2,12,000 (file 05). Files 03 and 04 are older versions and are not counted. */ file:"Greenview revised quote of 27-Dec-2026, and 05 Misc Works Quote for paint, stone, wiring and lights", type:"Local design firm", core:"710 marine plywood, 19 mm, laminate finish"}
 },
 
 rooms: [
@@ -92,12 +92,12 @@ items: [
   dlife:{s:"full", lines:[["Pantry cabinet, 60 × 210 cm",47118,13.6],["Pantry loft, 60 × 60 cm",5753,3.9],["Open storage, 60 × 130 cm",16188,8.4],["Cabinet, 60 × 70 cm",15706,4.5],["Loft, 60 × 70 cm",6712,4.5]]},
   elevated:{s:"full", lines:[["Tall unit, laminate, 4 × 7",39200,28]]},
   william:{s:"full", lines:[["Kitchen box, 48 × 84 in",47600,28]]},
-  greenview:{s:"unclear", note:"Pantry and oven tower are not named. The 27 ft length suggests they are covered. Confirm."}}},
+  greenview:{s:"unclear", note:"Pantry baskets are now priced, but the pantry cabinet and oven tower are still not named. The 27 ft length suggests they are covered. Confirm."}}},
  {id:"kacc", room:"kitchen", name:"Drawers, pull-outs and baskets", design:"About 8 drawers, wicker baskets, pantry and corner fittings", v:{
   dlife:{s:"partial", lines:[["Cutlery tray with SS basket",5552,null],["Hettich Atira drawer, 1",4181,null],["Hettich Atira plate rack, 1",8197,null]], note:"Only 3 Hettich fittings. The design shows far more drawers."},
   elevated:{s:"full", lines:[["Tandem baskets, wicker baskets, bottle pull-out, magic corners, pantry pull-out",140000,null]], note:"Lump sum. No quantity or brand for each fitting."},
   william:{s:"full", lines:[["Plate holder, 1",2500,null],["Thali holder, 1",2500,null],["Cutlery, 2",6000,null],["Tandem box, 9 at 7,500",67500,null],["Bottle pull-out, 1",12000,null]], note:"Clear quantities. No magic corner, pantry pull-out or wicker baskets."},
-  greenview:{s:"bundled", note:"In the base cabinet price: 5 Hettich tandem baskets and a bottle pull-out. “All comfort accessories” needs a list."}}},
+  greenview:{s:"bundled", lines:[["Pantry unit, 6 + 6 baskets, Burlin, 1",26000,null],["Magic corner, 2 + 2 baskets, Burlin, 1",18500,null]], note:"Pantry and magic corner are priced here. 5 Hettich tandem baskets and a bottle pull-out are in the base cabinet price. “All comfort accessories” needs a list."}}},
  {id:"kcounter", room:"kitchen", name:"Breakfast counter", design:"Fluted wood front with cabinets on the kitchen side", v:{
   dlife:{s:"full", lines:[["32 mm laminated panels, 240 × 55 cm",18769,14.2],["Wall panel, 90 × 75 cm",4747,7.3]], note:"Panels only, no cabinet below."},
   elevated:{s:"full", lines:[["Breakfast counter, veneer, 6 × 3",27000,18]]},
@@ -107,7 +107,7 @@ items: [
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Kitchen entrance arch, PVC beading",5000,null]]},
   william:{s:"missing"},
-  greenview:{s:"missing"}}},
+  greenview:{s:"full", lines:[["Kitchen arch panelling with laminate, 24 × 1",11520,24],["Kitchen arch panelling with laminate, 29 × 1",13920,29]], note:"Two arches are quoted, both called kitchen arch, but the design has one. The other may be the wash area arch. Confirm."}}},
  /* ---------- Master ---------- */
  {id:"mward", room:"master", name:"Wardrobe, loft and display shelves", design:"Three sliding lacquered glass doors, drawers below, lit open shelves", v:{
   dlife:{s:"full", lines:[["Hinged wardrobe, laminate on fibreboard, 360 × 210 cm",214823,81.4],["Loft, 360 × 60 cm",32963,23.3],["Soft-close drawers, 2",7460,null],["Hardwood handles, 6",2859,null]], note:"Hinged laminate doors. The design has sliding glass doors."},
@@ -270,7 +270,7 @@ specs: [
  {group:"Hardware", rows:[
   {name:"Hinges", m:["hinge"], v:{dlife:["good","Hafele or Hettich, stainless steel, soft-close"], elevated:["good","Ebco or Nimmi, soft-close"], william:["good","Nimmi, soft-close"], greenview:["good","Hettich, soft-close"]}},
   {name:"Drawer channels", m:["channel"], v:{dlife:["good","Hafele or Hettich, soft-close"], elevated:["good","Ebco or Nimmi, soft-close"], william:["good","Nimmi telescopic, soft-close"], greenview:["ask","Hettich named for hinges and baskets. Channels not listed."]}},
-  {name:"Kitchen fittings", m:["kbasket", "kpull"], v:{dlife:["risk","Hettich, but only 3 pieces"], elevated:["ask","Widest list, but no brand or count"], william:["good","Nimmi, 9 tandem boxes and 5 other fittings"], greenview:["ask","Hettich, 5 tandem baskets and a bottle pull-out. Rest is “all comfort accessories”."]}},
+  {name:"Kitchen fittings", m:["kbasket", "kpull"], v:{dlife:["risk","Hettich, but only 3 pieces"], elevated:["ask","Widest list, but no brand or count"], william:["good","Nimmi, 9 tandem boxes and 5 other fittings"], greenview:["ask","Hettich, 5 tandem baskets, plus Burlin pantry unit and magic corner. Bottle pull-out brand not stated. Rest is “all comfort accessories”."]}},
   {name:"Wardrobe drawers", v:{dlife:["ask","2 per wardrobe, others charged"], elevated:["ask","Bottom drawers priced by area, count not stated"], william:["ask","2 per wardrobe, then ₹3,500 each"], greenview:["ask","2 per wardrobe plus bottom drawers. Bottom drawer count not stated."]}}
  ]},
  {group:"Finishing works", rows:[
@@ -323,7 +323,7 @@ materials: [
   {id:"kshutter", label:"Kitchen shutter finish", q:"What is the finish of the kitchen shutters: gloss laminate, acrylic or PU? Which brand?", v:{dlife:["A1 series laminate. Gloss not confirmed.",1],elevated:["Laminate. Brand not stated.",1]}},
   {id:"hinge", label:"Hinges", q:"Which brand and model of hinges do you use? Are they soft-close and stainless steel in the kitchen?", v:{dlife:["Hafele or Hettich, stainless steel, soft-close",0],elevated:["Ebco or Nimmi, soft-close. Which one?",1],william:["Nimmi, soft-close",0],greenview:["Hettich, soft-close",0]}},
   {id:"kbasket", label:"Baskets and tandem boxes", q:"Which brand are the baskets and tandem boxes, how many, and what weight can each carry?", v:{dlife:["Hettich, 3 pieces only",1],elevated:["Listed. Brand and count not stated.",1],william:["Nimmi, 9 tandem boxes. Weight not stated.",1],greenview:["Hettich, 5 tandem baskets. Weight not stated.",1]}},
-  {id:"kpull", label:"Pull-outs and corner units", q:"Which brand are the bottle pull-out, pantry pull-out, magic corner and wicker baskets? Which of these are included?", v:{elevated:["All listed. Brand not stated.",1],william:["Bottle pull-out only. Brand not stated.",1],greenview:["Bottle pull-out and “all comfort accessories”",1]}},
+  {id:"kpull", label:"Pull-outs and corner units", q:"Which brand are the bottle pull-out, pantry pull-out, magic corner and wicker baskets? Which of these are included?", v:{elevated:["All listed. Brand not stated.",1],william:["Bottle pull-out only. Brand not stated.",1],greenview:["Burlin pantry (6 + 6 baskets) and magic corner (2 + 2). Bottle pull-out brand not stated.",1]}},
   {id:"klift", label:"Lift-up fittings", q:"Do any wall cabinets open upwards? Which brand of lift-up fitting is used?", v:{greenview:["Ebco Pro Lift",0]}},
   {id:"khandle", label:"Handles", q:"Which brand and type of handles or profiles are used in the kitchen and wardrobes?", v:{dlife:["Hettich Seveso profile; hardwood on wardrobes",0],william:["Your choice, no budget stated. Handleless is extra.",1],greenview:["G profile in kitchen; others up to ₹300 each. Brand not stated.",1]}},
   {id:"stone", label:"Countertop and backsplash", q:"Which stone is used for the counter and backsplash? Please give the name, brand, thickness and price per sq ft.", v:{dlife:["18 mm pearl black granite, counter only",1],greenview:["Quartz and granite. Name and thickness not stated.",1]}}
@@ -383,9 +383,13 @@ questions: {
   ["Term 7 says unlisted items go into the final bill. Please change it to “only after written approval”.", "",2]
  ],
  greenview: [
-  ["Are the 18 December quote (₹15,28,640) and the 25 December miscellaneous quote (₹2,12,000) both needed for the full job, with no overlap?", "The comparison adds the two.",1],
+  ["Are the 27 December quote (₹15,98,580) and the 25 December miscellaneous quote (₹2,12,000) both needed for the full job, with no overlap?", "The comparison adds the two.",1],
+  ["Please add to the written quote everything you told me is included: breakfast counter, office shelves, full main door panelling, both guest side tables, transport, floor protection and cleaning.", "The 27 December quote does not list these as included.",1],
+  ["You quoted two kitchen arches, 24 ft and 29 ft. Which arch is each one for?", "₹25,440 together. The design has one kitchen arch and one wash area arch.",1],
+  ["The quote says Burlin for the pantry, magic corner and sliding doors, and Ebco for lift-ups, but you told me Hettich. Which brand will you fit?", "Get the brand written in the quote.",1],
+  ["The quote says 2 mm edge banding on shutters, but you told me 1 mm. Which is correct?", "",1],
   ["Please write in both quotes that your price includes GST, and confirm I will get a GST bill.", "",1],
-  ["Your terms say the price may change by 5 to 10%. Can you measure the site now and give a fixed price?", "10% of ₹15,28,640 is about ₹1.5 lakh.",1],
+  ["Your terms say the price may change by 5 to 10%. Can you measure the site now and give a fixed price?", "10% of ₹15,98,580 is about ₹1.6 lakh.",1],
   ["Please split the kitchen price into base cabinets, wall cabinets, loft, pantry and oven tower, and list every fitting with its quantity.", "It is one line of ₹2,98,620.",1],
   ["Does the main door price include the textured wall, name board and frame, or only 54 sq ft of laminate?", "",1],
   ["Are the wallpapers shown in the design included?", "None is mentioned.",1],
