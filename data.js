@@ -61,7 +61,7 @@ items: [
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Vanity arch, POP punning",10000,null],["Vanity wall panelling, wallpaper / mirror",25000,null]]},
   william:{s:"missing"},
-  greenview:{s:"missing"}}},
+  greenview:{s:"partial", lines:[["Arch panelling with laminate, 29 × 1 (quote calls it a kitchen arch)",13920,29]], note:"Covers the arch only. The palm wallpaper is not mentioned. Matched to the 29 ft line because this opening is the wider of the two."}}},
  {id:"crockery", room:"dining", name:"Crockery unit", design:"Base with drawers, wall cabinets, fluted glass arched doors", v:{
   dlife:{s:"full", lines:[["Base cabinet, laminate on fibreboard, 150 × 80 cm",34099,12.9],["Wall panel, 150 × 60 cm",6330,9.7],["Open storage, 150 × 60 cm",14654,9.7]], note:"Upper part is open shelving. The design has closed cabinets and glass doors."},
   elevated:{s:"full", lines:[["Crockery unit, veneer / laminate / glass doors, 6 × 7",67200,42]]},
@@ -107,7 +107,7 @@ items: [
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Kitchen entrance arch, PVC beading",5000,null]]},
   william:{s:"missing"},
-  greenview:{s:"full", lines:[["Kitchen arch panelling with laminate, 24 × 1",11520,24],["Kitchen arch panelling with laminate, 29 × 1",13920,29]], note:"Two arches are quoted, both called kitchen arch, but the design has one. The other may be the wash area arch. Confirm."}}},
+  greenview:{s:"full", lines:[["Kitchen arch panelling with laminate, 24 × 1",11520,24]], note:"The quote’s second “kitchen arch”, 29 ft, is counted under the wash area."}}},
  /* ---------- Master ---------- */
  {id:"mward", room:"master", name:"Wardrobe, loft and display shelves", design:"Three sliding lacquered glass doors, drawers below, lit open shelves", v:{
   dlife:{s:"full", lines:[["Hinged wardrobe, laminate on fibreboard, 360 × 210 cm",214823,81.4],["Loft, 360 × 60 cm",32963,23.3],["Soft-close drawers, 2",7460,null],["Hardwood handles, 6",2859,null]], note:"Hinged laminate doors. The design has sliding glass doors."},
@@ -385,14 +385,14 @@ questions: {
  greenview: [
   ["Are the 27 December quote (₹15,98,580) and the 25 December miscellaneous quote (₹2,12,000) both needed for the full job, with no overlap?", "The comparison adds the two.",1],
   ["Please add to the written quote everything you told me is included: breakfast counter, office shelves, full main door panelling, both guest side tables, transport, floor protection and cleaning.", "The 27 December quote does not list these as included.",1],
-  ["You quoted two kitchen arches, 24 ft and 29 ft. Which arch is each one for?", "₹25,440 together. The design has one kitchen arch and one wash area arch.",1],
+  ["The quote calls both arches “kitchen arch”. Please correct it: 24 ft for the kitchen and 29 ft for the wash basin area in the living room.", "The sizes are matched from the design, so confirm them.",2],
   ["The quote says Burlin for the pantry, magic corner and sliding doors, and Ebco for lift-ups, but you told me Hettich. Which brand will you fit?", "Get the brand written in the quote.",1],
   ["The quote says 2 mm edge banding on shutters, but you told me 1 mm. Which is correct?", "",1],
   ["Please write in both quotes that your price includes GST, and confirm I will get a GST bill.", "",1],
   ["Your terms say the price may change by 5 to 10%. Can you measure the site now and give a fixed price?", "10% of ₹15,98,580 is about ₹1.6 lakh.",1],
   ["Please split the kitchen price into base cabinets, wall cabinets, loft, pantry and oven tower, and list every fitting with its quantity.", "It is one line of ₹2,98,620.",1],
   ["Does the main door price include the textured wall, name board and frame, or only 54 sq ft of laminate?", "",1],
-  ["Are the wallpapers shown in the design included?", "None is mentioned.",1],
+  ["Are the wallpapers shown in the design included, such as the palm wallpaper behind the wash basin?", "None is mentioned.",1],
   ["What would the same work cost in veneer with PU polish instead of laminate?", "Needed for a fair comparison with Elevated.",1],
   ["How many sq ft of stone are included in the ₹70,000 for each area, including the full backsplash?", "",1],
   ["How many lights, fans and electrical points are included?", "",1],
