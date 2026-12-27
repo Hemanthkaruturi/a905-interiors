@@ -61,7 +61,7 @@ items: [
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Vanity arch, POP punning",10000,null],["Vanity wall panelling, wallpaper / mirror",25000,null]]},
   william:{s:"missing"},
-  greenview:{s:"partial", lines:[["Arch panelling with laminate, 29 × 1 (quote calls it a kitchen arch)",13920,29]], note:"Covers the arch only. The palm wallpaper is not mentioned. Matched to the 29 ft line because this opening is the wider of the two."}}},
+  greenview:{s:"full", lines:[["Arch panelling with laminate, 29 × 1 (quote calls it a kitchen arch)",13920,29]], note:"You confirmed the palm wallpaper is included, but the quote does not mention it. Get it in writing. Matched to the 29 ft line because this opening is the wider of the two."}}},
  {id:"crockery", room:"dining", name:"Crockery unit", design:"Base with drawers, wall cabinets, fluted glass arched doors", v:{
   dlife:{s:"full", lines:[["Base cabinet, laminate on fibreboard, 150 × 80 cm",34099,12.9],["Wall panel, 150 × 60 cm",6330,9.7],["Open storage, 150 × 60 cm",14654,9.7]], note:"Upper part is open shelving. The design has closed cabinets and glass doors."},
   elevated:{s:"full", lines:[["Crockery unit, veneer / laminate / glass doors, 6 × 7",67200,42]]},
@@ -92,7 +92,7 @@ items: [
   dlife:{s:"full", lines:[["Pantry cabinet, 60 × 210 cm",47118,13.6],["Pantry loft, 60 × 60 cm",5753,3.9],["Open storage, 60 × 130 cm",16188,8.4],["Cabinet, 60 × 70 cm",15706,4.5],["Loft, 60 × 70 cm",6712,4.5]]},
   elevated:{s:"full", lines:[["Tall unit, laminate, 4 × 7",39200,28]]},
   william:{s:"full", lines:[["Kitchen box, 48 × 84 in",47600,28]]},
-  greenview:{s:"unclear", note:"Pantry baskets are now priced, but the pantry cabinet and oven tower are still not named. The 27 ft length suggests they are covered. Confirm."}}},
+  greenview:{s:"bundled", note:"You confirmed the pantry cabinet and oven tower are covered. The quote names a pantry unit, but not the oven tower. Get that in writing."}}},
  {id:"kacc", room:"kitchen", name:"Drawers, pull-outs and baskets", design:"About 8 drawers, wicker baskets, pantry and corner fittings", v:{
   dlife:{s:"partial", lines:[["Cutlery tray with SS basket",5552,null],["Hettich Atira drawer, 1",4181,null],["Hettich Atira plate rack, 1",8197,null]], note:"Only 3 Hettich fittings. The design shows far more drawers."},
   elevated:{s:"full", lines:[["Tandem baskets, wicker baskets, bottle pull-out, magic corners, pantry pull-out",140000,null]], note:"Lump sum. No quantity or brand for each fitting."},
@@ -384,22 +384,22 @@ questions: {
  ],
  greenview: [
   ["Are the 27 December quote (₹15,98,580) and the 25 December miscellaneous quote (₹2,12,000) both needed for the full job, with no overlap?", "The comparison adds the two.",1],
-  ["Please add to the written quote everything you told me is included: breakfast counter, office shelves, full main door panelling, both guest side tables, transport, floor protection and cleaning.", "The 27 December quote does not list these as included.",1],
+  ["Please add to the written quote everything you told me is included: oven tower, palm wallpaper behind the wash basin, breakfast counter, office shelves, full main door panelling, both guest side tables, transport, floor protection and cleaning.", "The 27 December quote does not list these as included.",1],
   ["The quote calls both arches “kitchen arch”. Please correct it: 24 ft for the kitchen and 29 ft for the wash basin area in the living room.", "The sizes are matched from the design, so confirm them.",2],
-  ["The quote says Burlin for the pantry, magic corner and sliding doors, and Ebco for lift-ups, but you told me Hettich. Which brand will you fit?", "Get the brand written in the quote.",1],
-  ["The quote says 2 mm edge banding on shutters, but you told me 1 mm. Which is correct?", "",1],
+  ["Please write the brands in the quote: Burlin for the pantry, magic corner and wardrobe sliding system, Ebco for lift-ups, and Hettich for all other fittings.", "Bottle pull-out, handles, drawer channels and wall bed brands are not in the quote.",1],
+  ["Please confirm that edge banding is 2 mm, as your quote says.", "",2],
   ["Please write in both quotes that your price includes GST, and confirm I will get a GST bill.", "",1],
   ["Your terms say the price may change by 5 to 10%. Can you measure the site now and give a fixed price?", "10% of ₹15,98,580 is about ₹1.6 lakh.",1],
   ["Please split the kitchen price into base cabinets, wall cabinets, loft, pantry and oven tower, and list every fitting with its quantity.", "It is one line of ₹2,98,620.",1],
   ["Does the main door price include the textured wall, name board and frame, or only 54 sq ft of laminate?", "",1],
-  ["Are the wallpapers shown in the design included, such as the palm wallpaper behind the wash basin?", "None is mentioned.",1],
+  ["Are the other wallpapers and murals in the design included, such as the blossom mural in the guest bedroom?", "None is mentioned in the quote.",1],
   ["What would the same work cost in veneer with PU polish instead of laminate?", "Needed for a fair comparison with Elevated.",1],
   ["How many sq ft of stone are included in the ₹70,000 for each area, including the full backsplash?", "",1],
   ["How many lights, fans and electrical points are included?", "",1],
   ["Can I see the ISI 710 stamp on the plywood sheets before cutting?", "Best board on paper at the lowest rate, so check it on site.",2],
   ["What are the 38 sq ft of profile doors for?", "Assumed to be the kitchen wall cabinets.",2],
   ["Your payment stages add up to 100% before the final ₹30,000. Can we hold 10% until handover?", "",2],
-  ["What warranty do you give on workmanship and the wall bed mechanism, and how many days will the work take?", "Neither is mentioned.",2],
+  ["Please put your warranty in writing: lifetime on plywood, 10 years of support for the whole house, and the period for the wall bed mechanism. How many days will the work take?", "The quotes do not mention warranty or time.",2],
   ["Does painting include putty, primer and two coats on all walls and ceilings?", "",2]
  ]
 }
