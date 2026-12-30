@@ -97,9 +97,10 @@ dialog .plain td{white-space:normal}dialog form{display:grid;gap:12px;margin-top
 dialog .acts{margin-top:14px}
 @media(max-width:820px){.top{position:sticky}#sync{position:absolute;top:4px;right:10px;font-size:.8rem;min-height:30px;padding:3px 10px}}
 /* five or more vendors do not fit side by side on small screens, so each price carries its vendor's name */
-@media(max-width:1100px){.many .vh{display:none}.many .row{grid-template-columns:repeat(3,minmax(0,1fr))}.many .row>.nm{grid-column:1/-1;border-bottom:0;padding-bottom:4px;background:#eef4f1}.many .row>.nm+*{border-left:0}
+@media(max-width:1279px){.many .vh{display:none}.many .row{grid-template-columns:repeat(3,minmax(0,1fr))}.many .row>.nm{grid-column:1/-1;border-bottom:0;padding-bottom:4px;background:#eef4f1}.many .row>.nm+*{border-left:0}
  .many [data-n]{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}.many div[data-n]:not(.cell){display:block}.many [data-n]::before{content:attr(data-n);display:block;font-weight:600;font-size:.86rem;color:var(--leafd)}}
 @media(max-width:820px){.many .row{grid-template-columns:repeat(2,minmax(0,1fr))}.many .row>*{padding:9px 12px}}
 .many .cell .rate{display:block;margin-left:0}
-/* seven vendors fit across a laptop screen when headings and ranges may wrap */
+/* all vendors fit across a laptop screen when headings and ranges may wrap */
 .plain.fit th,.plain.fit td{white-space:normal;padding:10px 9px}.plain.fit td{min-width:92px}
+.cmp{overflow-wrap:break-word}
