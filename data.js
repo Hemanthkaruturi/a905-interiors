@@ -31,7 +31,7 @@ rooms: [
  {id:"master", name:"Master bedroom", box:[68.5,59,25.5,36], imgs:["master-000","master-001","master-002","master-003"]},
  {id:"guest", name:"Guest bedroom", box:[13.5,69,26,26.5], imgs:["guest-000","guest-001","guest-002"]},
  {id:"office", name:"Home office", box:[13.5,15.5,26,27.5], imgs:["office-000","office-001","office-002","office-003"]},
- {id:"services", name:"Whole flat: ceiling, electrical, paint, stone", imgs:[]}
+ {id:"services", name:"Whole flat: ceiling, electrical, paint", imgs:[]}
 ],
 
 items: [
@@ -83,7 +83,7 @@ items: [
   classic:{s:"bundled", note:"In the TV base unit price. Ask if the textured art panels are included."}}},
  /* ---------- Dining ---------- */
  {id:"wash", room:"dining", name:"Wash basin vanity and mirror", design:"Floating vanity with one drawer and arched mirror", v:{
-  dlife:{s:"full", lines:[["Vanity cabinet, PVC board and fibreboard, 90 × 60 cm",20194,5.8],["Frameless mirror on plywood, 60 × 60 cm",5959,3.9]], note:"Granite top is counted under stone work."},
+  dlife:{s:"full", lines:[["Vanity cabinet, PVC board and fibreboard, 90 × 60 cm",20194,5.8],["Frameless mirror on plywood, 60 × 60 cm",5959,3.9]], note:"Granite top is left out, with the other stone work."},
   elevated:{s:"full", lines:[["Vanity unit, veneer finish, 3 × 2",10800,6]], note:"The mirror is priced inside the feature wall line."},
   william:{s:"missing"},
   greenview:{s:"full", lines:[["Vanity unit with LED mirror, 3 × 5",16200,15]]},
@@ -428,17 +428,6 @@ items: [
   oriva:{s:"full", lines:[["Painting, Royal, lump sum",75000,null]], note:"Probably Asian Paints Royale, but the brand is not written. No area or number of coats."},
   nipun:{s:"full", lines:[["Birla putty touch-up, primer and 2 coats of paint, lump sum",35000,null]], note:"Lowest full painting price. No paint brand or area."},
   classic:{s:"full", lines:[["Total flat painting, plain, lump sum",89000,null]], note:"No brand, area or number of coats."}}},
- {id:"stone", room:"services", name:"Countertops, granite and wall tiles", design:"Kitchen counter and backsplash, crockery, pooja and vanity tops", v:{
-  dlife:{s:"partial", lines:[["Pearl black leather granite, kitchen, 642 × 60 cm",30356,41.5],["Pearl black leather granite, wash basin, 90 × 60 cm",4256,5.8]], note:"No backsplash, crockery or pooja top."},
-  elevated:{s:"missing", note:"Listed under “not including works”."},
-  william:{s:"missing", note:"Not mentioned anywhere in the quote."},
-  greenview:{s:"full", lines:[["Tiles, quartz and granite for kitchen, crockery, pooja and shoe box",70000,null]], note:"No stone name, thickness or area."},
-  naisthika:{s:"missing", note:"Not mentioned anywhere in the quote."},
-  infinite:{s:"missing", note:"Stone and tile work is excluded."},
-  decor:{s:"missing", note:"Not mentioned anywhere in the quote."},
-  oriva:{s:"full", lines:[["Tiles and granite, lump sum",93000,null]], note:"No stone name, thickness or area."},
-  nipun:{s:"full", lines:[["Granite and tiles with laying, kitchen",43000,null],["Granite and tiles with laying, dining",12000,null]], note:"No stone name, thickness or area."},
-  classic:{s:"partial", lines:[["Kitchen countertop and wall, quartz stone, lump sum",130000,null]], note:"The quote says “chorze stone”, read as quartz. Kitchen only: no crockery, pooja or vanity top. No area or thickness."}}},
  {id:"transport", room:"services", name:"Transport and lifting", design:"Bringing material to the 9th floor", v:{
   dlife:{s:"included", note:"Delivery included. Union unloading charges are extra."},
   elevated:{s:"full", lines:[["Material lifting",15000,null]]},
@@ -492,10 +481,16 @@ extras: [
  {v:"nipun", text:"Kitchen sink", amt:9500},
  {v:"nipun", text:"Wash basin", amt:4000},
  {v:"classic", text:"Sofa background", amt:52800},
- {v:"classic", text:"Hanging swing in the hall", amt:60000}
+ {v:"classic", text:"Hanging swing in the hall", amt:60000},
+ /* stone and tiles: the owner will choose and pay for these separately (decided 30 Dec 2026) */
+ {v:"dlife", text:"Granite counters for kitchen and wash basin", amt:34612},
+ {v:"greenview", text:"Tiles, quartz and granite", amt:70000},
+ {v:"oriva", text:"Tiles and granite", amt:93000},
+ {v:"nipun", text:"Granite and tiles with laying", amt:55000},
+ {v:"classic", text:"Kitchen countertop and wall stone", amt:130000}
 ],
 
-unquoted: ["Curtains and blinds (only DLIFE, for 2 rooms)","Wooden swing in the hall (Classic quotes ₹60,000)","Chimney, hob, oven, microwave and fridge","Sinks and taps (Nipun quotes ₹13,500 for the kitchen sink and wash basin, without taps)","Pendant lights and chandelier","Sofa, dining table and mattresses","Dark wood panel beside the sofa (for the sofa back wall, Decor Space quotes ₹25,000, Nipun ₹35,000 and Classic ₹52,800)","Smart lock on the main door","Wall art and planters","Plumbing and civil work"],
+unquoted: ["Countertops, granite and wall tiles, which you will choose later (some vendors quoted ₹55,000 to ₹1,30,000)","Curtains and blinds (only DLIFE, for 2 rooms)","Wooden swing in the hall (Classic quotes ₹60,000)","Chimney, hob, oven, microwave and fridge","Sinks and taps (Nipun quotes ₹13,500 for the kitchen sink and wash basin, without taps)","Pendant lights and chandelier","Sofa, dining table and mattresses","Dark wood panel beside the sofa (for the sofa back wall, Decor Space quotes ₹25,000, Nipun ₹35,000 and Classic ₹52,800)","Smart lock on the main door","Wall art and planters","Plumbing and civil work"],
 
 /* rating: good | ask | risk | none */
 specs: [
@@ -547,9 +542,7 @@ specs: [
   {name:"Paint", m:["paint"], v:{dlife:["risk","Asian premium emulsion, 2 coats. Ceiling area only."], elevated:["ask","Brand and coats not stated"], william:["ask","Brand and coats not stated"], greenview:["good","Asian Paints premium, full house"], naisthika:["ask","Asian Paints on walls. Product and coats not stated."], infinite:["risk","Painting is not quoted"], decor:["ask","Now quoted at ₹55,000. Only putty and Asian Paints primer are named. Paint and coats not stated."], oriva:["ask","“Royal”, probably Asian Paints Royale. Brand and coats not stated."],
    nipun:["ask","Birla putty, 1 coat of primer and 2 coats of paint. Paint brand not stated."], classic:["ask","“Plain”. Brand and coats not stated."]}},
   {name:"Light brand", m:["light"], v:{dlife:["ask","Crompton, LUM, Luker or Philips"], elevated:["ask","Not stated"], william:["ask","Not stated"], greenview:["good","Havells"], naisthika:["ask","Not stated"], infinite:["ask","Price line says Philips, Crompton or GO; the spec says Wipro or Crompton. Profile lights are unbranded."], decor:["ask","Not stated"], oriva:["ask","Lights are not mentioned"],
-   nipun:["good","Philips round lights. Profile lights have 2 years’ warranty, brand not stated."], classic:["ask","“ASE lights”. Not clear if this is a brand."]}},
-  {name:"Countertop", m:["stone"], v:{dlife:["good","18 mm pearl black leather granite"], elevated:["risk","Excluded"], william:["risk","Not mentioned"], greenview:["ask","Quartz and granite. Name and thickness not stated."], naisthika:["risk","Not mentioned"], infinite:["risk","Excluded"], decor:["risk","Not mentioned"], oriva:["ask","Tiles and granite. Name and thickness not stated."],
-   nipun:["ask","Granite and tiles. Name and thickness not stated."], classic:["ask","“Chorze stone”, probably quartz, for the kitchen only. Name and thickness not stated."]}}
+   nipun:["good","Philips round lights. Profile lights have 2 years’ warranty, brand not stated."], classic:["ask","“ASE lights”. Not clear if this is a brand."]}}
  ]},
  {group:"Terms and protection", rows:[
   {name:"Warranty", v:{
@@ -604,8 +597,7 @@ materials: [
   {id:"kbasket", label:"Baskets and tandem boxes", q:"Which brand are the baskets and tandem boxes, how many, and what weight can each carry?", v:{dlife:["Hettich, 3 pieces only",1],elevated:["Listed. Brand and count not stated.",1],william:["Nimmi, 9 tandem boxes. Weight not stated.",1],greenview:["Hettich, 5 tandem baskets. Weight not stated.",1],naisthika:["7 tandem baskets, Nimmi hardware. Weight not stated.",1],infinite:["Ebco or Nimmi, 4 tandem baskets. Weight not stated.",1],decor:["7 tandem boxes. Brand and weight not stated.",1],nipun:["Hettich, 7 tandem baskets. Weight not stated.",1],classic:["Hafele, 11 tandem boxes. Weight not stated.",1]}},
   {id:"kpull", label:"Pull-outs and corner units", q:"Which brand are the bottle pull-out, pantry pull-out, magic corner and wicker baskets? Which of these are included?", v:{elevated:["All listed. Brand not stated.",1],william:["Bottle pull-out only. Brand not stated.",1],greenview:["Burlin pantry (6 + 6 baskets) and magic corner (2 + 2). Bottle pull-out brand not stated.",1],naisthika:["1 bottle pull-out, 2 wicker baskets, 1 pantry unit. Brand not stated.",1],infinite:["1 bottle pull-out and 2 PVC wicker baskets. No pantry pull-out or magic corner.",1],decor:["None quoted",1],nipun:["2 Ebco wicker baskets and a pantry unit. Pantry brand not stated. No bottle pull-out or magic corner.",1],classic:["Olive tall unit only",1]}},
   {id:"klift", label:"Lift-up fittings", q:"Do any wall cabinets open upwards? Which brand of lift-up fitting is used?", v:{greenview:["Ebco Pro Lift",0]}},
-  {id:"khandle", label:"Handles", q:"Which brand and type of handles or profiles are used in the kitchen and wardrobes?", v:{dlife:["Hettich Seveso profile; hardwood on wardrobes",0],william:["Your choice, no budget stated. Handleless is extra.",1],greenview:["G profile in kitchen; others up to ₹300 each. Brand not stated.",1],infinite:["Stainless steel. Brand not stated.",1],decor:["Fabulous. Type not stated.",1],oriva:["Hettich handles or profiles",0],nipun:["“Premium handles”. Brand and type not stated.",1],classic:["PVD-coated 304 steel, up to 1 ft. Brand not stated.",1]}},
-  {id:"stone", label:"Countertop and backsplash", q:"Which stone is used for the counter and backsplash? Please give the name, brand, thickness and price per sq ft.", v:{dlife:["18 mm pearl black granite, counter only",1],greenview:["Quartz and granite. Name and thickness not stated.",1],infinite:["Excluded",1],oriva:["Granite and tiles. Details not stated.",1],nipun:["Granite and tiles. Details not stated.",1],classic:["“Chorze stone”, probably quartz. Name and thickness not stated.",1]}}
+  {id:"khandle", label:"Handles", q:"Which brand and type of handles or profiles are used in the kitchen and wardrobes?", v:{dlife:["Hettich Seveso profile; hardwood on wardrobes",0],william:["Your choice, no budget stated. Handleless is extra.",1],greenview:["G profile in kitchen; others up to ₹300 each. Brand not stated.",1],infinite:["Stainless steel. Brand not stated.",1],decor:["Fabulous. Type not stated.",1],oriva:["Hettich handles or profiles",0],nipun:["“Premium handles”. Brand and type not stated.",1],classic:["PVD-coated 304 steel, up to 1 ft. Brand not stated.",1]}}
  ]},
  {group:"Wardrobes and beds", rows:[
   {id:"channel", label:"Drawer channels", q:"Which brand and type of drawer channels are used? What weight can they carry?", v:{dlife:["Hafele or Hettich, soft-close",0],elevated:["Ebco or Nimmi, soft-close. Which one?",1],william:["Nimmi telescopic, soft-close",0],naisthika:["Nimmi, soft-close",0],infinite:["Ebco or Nimmi, soft-close. Which one?",1],decor:["Hettich telescopic, soft-close",0],oriva:["Hettich, soft-close",0],nipun:["Ebco. Type and soft-close not stated.",1],classic:["Hafele, or Ebco and Nimmi. Which one?",1]}},
@@ -628,6 +620,7 @@ questions: {
   "Please share photos and a contact for two finished flats that I can visit."
  ],
  dlife: [
+  ["I will choose the countertops and tiles separately. Please take the two granite counters out of your quote.", "",1],
   ["Your revised estimate is valid only until 31 December. Will you hold the same price and the ₹30,000 discount after that?", "The 30% factory discount may lapse too.",1],
   ["Painting is 972 sq ft, the same as the ceiling. Does it include all the walls?", "Wall painting looks excluded.",1],
   ["What would the master wardrobe cost with sliding lacquered glass doors?", "They quoted hinged laminate.",1],
@@ -674,7 +667,7 @@ questions: {
   ["Does the main door price include the textured wall, name board and frame, or only 54 sq ft of laminate?", "",1],
   ["Are the other wallpapers and murals in the design included, such as the blossom mural in the guest bedroom?", "None is mentioned in the quote.",1],
   ["What would the same work cost in veneer with PU polish instead of laminate?", "Needed for a fair comparison with Elevated.",1],
-  ["How many sq ft of stone are included in the ₹70,000 for each area, including the full backsplash?", "",1],
+  ["I will choose the countertops and tiles separately. Please take the ₹70,000 for tiles, quartz and granite out of your quote.", "",1],
   ["How many lights, fans and electrical points are included?", "",1],
   ["Can I see the ISI 710 stamp on the plywood sheets before cutting?", "Best board on paper at the lowest rate, so check it on site.",2],
   ["What are the 38 sq ft of profile doors for?", "Assumed to be the kitchen wall cabinets.",2],
@@ -714,7 +707,6 @@ questions: {
   ["Your revised quote still does not list what you told me is included: tall unit, full main door design, palm wallpaper, passage cabinet, master bed panelling, bedside drawers in both rooms, guest mural and mirror, office shelves, kitchen pull-outs, transport and cleaning. Please add them in writing.", "The 30 December quote only adds painting, the balcony ceiling and 7 lights.",1],
   ["Both versions of your document are INV-594 dated 28 December, with different totals. Please give the revised one a new number and date, and confirm it replaces the first.", "₹16,61,950 became ₹17,58,300.",1],
   ["Does the ₹55,000 painting cover all walls and ceilings? Which paint, and how many coats?", "",1],
-  ["What will the countertop, backsplash and other stone work cost?", "Still not priced in the revised quote.",1],
   ["You told me gloss laminate for the kitchen and HDHMR or block board shutters, but the quote says acrylic and all plywood. Which is priced?", "",1],
   ["Your document is a “Tax Invoice” (INV-594) with 0% GST. Please send it as a quotation, write that the price includes GST, and confirm I will get a GST bill.", "Nothing has been ordered yet, so there should be no invoice.",1],
   ["You say the final quotation comes after the wood work is done. Can you measure the site now and fix the price before work starts?", "Otherwise the price can rise when you can no longer switch vendors.",1],
@@ -731,6 +723,7 @@ questions: {
   ["What warranty do you give on plywood, workmanship and the Murphy bed mechanism, and how many days will the work take?", "Only the Hettich hardware warranty is mentioned.",2]
  ],
  oriva: [
+  ["I will choose the countertops and tiles separately. Please take the ₹93,000 for tiles and granite out of your quote.", "",1],
   ["Please write in the quote that ₹18,49,925 includes GST, and confirm I will get a GST bill.", "The quote says GST “if applicable” will be shown in the final invoice. 18% would add about ₹3.3 lakh.",1],
   ["Are kitchen tandem boxes, baskets, pull-outs and the pantry fittings included in the ₹1,250 rate? Please list each with its quantity.", "They are mentioned but not listed or priced.",1],
   ["Does the ₹1,25,000 for electrical works include the lights? How many lights and points, and which brands?", "",1],
@@ -747,6 +740,7 @@ questions: {
   ["What warranty do you give on plywood, workmanship and hardware, and how many days will the work take?", "Neither is mentioned.",2]
  ],
  nipun: [
+  ["I will choose the countertops and tiles separately. Please take the ₹55,000 for granite and tiles out of your quote.", "",1],
   ["Please write in the quote that ₹15,60,570 includes GST, and confirm I will get a GST bill.","GST is not mentioned. 18% would add about ₹2.8 lakh.",1],
   ["You list two variants, Basic with Gurjan plywood and Mid with Century Sainik. Which one is priced for each item, and is it IS 710 grade?","The rates are ₹1,250, ₹1,300 and ₹1,400, with no variant named.",1],
   ["Does the master wardrobe price include three sliding lacquered glass doors? Which track and glass?","At ₹1,300 per sq ft it is probably for laminate doors.",1],
@@ -774,7 +768,7 @@ questions: {
   ["Does the 15 ft office wardrobe include the fold-down bed, or only its ₹20,000 hardware? Is the bed area billed as wardrobe?","144 sq ft is the largest area quoted.",1],
   ["Do you need 11 tandem boxes at ₹12,500 each? What does each size cost?","The highest price per box of any quote.",1],
   ["Your sizes such as 9.6 and 2.6 are multiplied as decimals. If they mean 9 ft 6 in and 2 ft 6 in, please correct the areas.","It would take off about ₹16,000.",2],
-  ["What is the stone for the ₹1,30,000 countertop and wall: name, thickness and sq ft? What will the crockery, pooja and vanity tops cost?","",1],
+  ["I will choose the countertops and tiles separately. Please take the ₹1,30,000 stone work out of your quote.","",1],
   ["You call this a tentative estimate. Can you measure the site now and give a fixed price?","",1],
   ["Your last payment is due when the handles are fitted, at 90% of the work. Can we hold 10% until handover?","",1],
   ["Please show the ₹60,000 swing and the ₹52,800 sofa background as separate optional items.","",2],
