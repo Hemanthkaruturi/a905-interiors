@@ -3,11 +3,11 @@
    Run `node check.js` after editing: it proves the lines still add up to each vendor's own total.
 
    status: full     = the item is priced
-           partial  = priced, but covers clearly less than the design shows
+           partial  = priced, but covers clearly less than the design shows; add:true uses the item's own add-on price as the estimate
            missing  = needed for the design, not in the quote
            included = no separate price, vendor says it is covered
            bundled  = paid for inside another item's line; bundle:true marks the line that covers several items
-           unclear  = vendor's document does not say
+           unclear  = vendor's document does not say, or another line probably covers it; no estimate is added
    lines:  [text from the quote, amount in rupees, billed sq ft; null = no area; 0 = counts in the rate but adds no area] */
 window.DATA = {
 vendors: {
@@ -118,12 +118,12 @@ items: [
  {id:"pooja", room:"dining", name:"Pooja unit", design:"Tall arched unit with CNC doors, drawers and back panel", v:{
   dlife:{s:"full", lines:[["Cabinet and shutter, laminate, 90 × 210 cm",44426,20.3],["CNC design work",3789,null],["Soft-close drawers, 2",7460,null]]},
   elevated:{s:"full", lines:[["Pooja base unit, veneer, 3.5 × 2",12600,7],["Pooja wall panelling, veneer / wallpaper, 3.5 × 5",15750,17.5],["Pooja unit with doors, veneer / CNC, 4 × 7",42000,28]]},
-  william:{s:"missing", note:"No pooja line. Their crockery size is unclear and may cover it."},
+  william:{s:"unclear", note:"No pooja line, but 66 sq ft of crockery is about 21 more than usual, the size of a pooja unit. No estimate is added. Ask."},
   greenview:{s:"full", lines:[["Pooja mandir, glass design and bottom storage, 3 × 7",26880,21],["Pooja mandir doors, profile, CNC or wood and glass, 3 × 7",24780,21]]},
   naisthika:{s:"full", lines:[["Puja unit, CNC / acrylic god photo, 3.5 × 8",44800,28]], note:"Doors and storage are not described. Ask."},
   infinite:{s:"full", lines:[["Pooja unit, 3 × 7",28350,21],["Pooja inside back panel, glass / CNC, 3 × 5",16500,15],["Pooja doors, metal / glass, 3 × 7",28350,21]]},
   decor:{s:"full", lines:[["Pooja cum storage unit, 28 sq ft",43400,28]], note:"CNC doors and back panel are not described. Ask."},
-  oriva:{s:"missing", note:"No pooja line. Their crockery area is large and may cover part of it. Ask."},
+  oriva:{s:"unclear", note:"No pooja line, but 66.5 sq ft of crockery is about 21 more than usual, the size of a pooja unit. No estimate is added. Ask."},
   nipun:{s:"full", lines:[["Pooja unit, 3 × 7",26250,21]], note:"CNC doors and back panel are not described. Ask."},
   classic:{s:"bundled", note:"In the crockery unit price. CNC doors and drawers are not described."}}},
  /* ---------- Kitchen ---------- */
@@ -170,7 +170,7 @@ items: [
   decor:{s:"missing", note:"No tall unit or pantry line. It may be inside the 90 sq ft of base storage. Ask."},
   oriva:{s:"partial", lines:[["Kitchen pantry unit, 14 sq ft",17500,14]], note:"Pantry only, half the usual 28 sq ft. The oven and microwave tower is not listed."},
   nipun:{s:"full", lines:[["Tall unit, 4 × 7",39200,28]]},
-  classic:{s:"missing", note:"No tall cabinet is listed, only a tall unit fitting under accessories. It may be inside the 99 sq ft of base cabinets. Ask."}}},
+  classic:{s:"unclear", note:"No tall cabinet is listed, but a fitting for one is, and 99 sq ft of base cabinets is about 28 more than usual, the size of a tall unit. No estimate is added. Ask."}}},
  {id:"kacc", room:"kitchen", name:"Drawers, pull-outs and baskets", design:"About 8 drawers, wicker baskets, pantry and corner fittings", v:{
   dlife:{s:"partial", lines:[["Cutlery tray with SS basket",5552,null],["Hettich Atira drawer, 1",4181,null],["Hettich Atira plate rack, 1",8197,null]], note:"Only 3 Hettich fittings. The design shows far more drawers."},
   elevated:{s:"full", lines:[["Tandem baskets, wicker baskets, bottle pull-out, magic corners, pantry pull-out",140000,null]], note:"Lump sum. No quantity or brand for each fitting."},
@@ -205,16 +205,18 @@ items: [
   nipun:{s:"full", lines:[["Breakfast counter arch panelling, 17 ft 8 in × 1",15016.67,17.67]], note:"Read as the kitchen entrance arch. Confirm it is not the front of the breakfast counter."},
   classic:{s:"missing"}}},
  /* ---------- Master ---------- */
- {id:"mward", room:"master", name:"Wardrobe, loft and display shelves", design:"Three sliding lacquered glass doors, drawers below, lit open shelves", v:{
-  dlife:{s:"full", lines:[["Hinged wardrobe, laminate on fibreboard, 360 × 210 cm",214823,81.4],["Loft, 360 × 60 cm",32963,23.3],["Soft-close drawers, 2",7460,null],["Hardwood handles, 6",2859,null]], note:"Hinged laminate doors. The design has sliding glass doors."},
+ {id:"mward", room:"master", name:"Wardrobe, loft and display shelves", design:"Three sliding lacquered glass doors, drawers below, lit open shelves",
+  /* Extra cost of sliding glass over plain doors. Low: Decor Space (94,050 less its 500 per sq ft lower cabinet rate). Then Elevated 45,000 (600 per sq ft over its guest wardrobe), Infinite 87,500, Greenview 95,040. avg is the median. */
+  add:{low:40050,avg:66250,high:95040,why:"sliding glass doors"}, v:{
+  dlife:{s:"partial", add:true, lines:[["Hinged wardrobe, laminate on fibreboard, 360 × 210 cm",214823,81.4],["Loft, 360 × 60 cm",32963,23.3],["Soft-close drawers, 2",7460,null],["Hardwood handles, 6",2859,null]], note:"Hinged laminate doors. The design has sliding glass doors."},
   elevated:{s:"full", lines:[["Wardrobe with sliding doors, veneer / lacquered glass, 10 × 8",165000,75],["Bottom drawers, veneer, 10 × 2",27000,15],["Open box, veneer, 2 × 9",16200,13.5]], note:"Sliding glass doors, as in your design."},
-  william:{s:"full", lines:[["Openable wardrobe, 16 mm ply, 134 × 106 in",159000,106]], note:"Openable doors. Sliding and glass shutters cost extra. 134 × 106 inches is 98.6 sq ft, but 106 is billed."},
+  william:{s:"partial", add:true, lines:[["Openable wardrobe, 16 mm ply, 134 × 106 in",159000,106]], note:"Openable doors. Sliding and glass shutters cost extra. 134 × 106 inches is 98.6 sq ft, but 106 is billed."},
   greenview:{s:"full", lines:[["Wardrobe with two drawers and bottom drawers, 12 × 9.5",145920,114],["Sliding profile doors, Saint-Gobain lacquered glass, 11 × 8 (88 sq ft)",95040,0]], note:"Sliding glass doors, as in your design. Rate includes the doors."},
-  naisthika:{s:"full", lines:[["Wardrobe, laminate shutters, 15.5 × 9",223200,139.5]], note:"Laminate shutters. The design has sliding glass doors. It is also the largest area quoted, so check the 15.5 ft width."},
+  naisthika:{s:"partial", add:true, lines:[["Wardrobe, laminate shutters, 15.5 × 9",223200,139.5]], note:"Laminate shutters. The design has sliding glass doors. It is also the largest area quoted, so check the 15.5 ft width."},
   infinite:{s:"full", lines:[["Wardrobe, 12 × 9",145800,108],["Glass wardrobe doors, 10 × 7 (70 sq ft)",87500,0],["Bottom drawers, 4 × 1",16000,0]], note:"Glass doors are priced, but the quote does not say they slide. Rate includes doors and drawers."},
   decor:{s:"full", lines:[["MBR wardrobe, 108 sq ft at 950",102600,108],["Aristo glass sliding doors, C profile, 99 sq ft at 950",94050,0]], note:"Sliding glass doors, as in your design. Rate includes the doors. Drawers beyond 2 per 3 ft of wardrobe cost ₹2,500 to ₹3,000 each."},
   oriva:{s:"full", lines:[["Master bedroom wardrobe, 114 sq ft",142500,114]], note:"Same ₹1,250 rate as plain cabinets. The quote says glass shutters come where the design shows them, with the finish to be confirmed. Get sliding lacquered glass in writing."},
-  nipun:{s:"full", lines:[["Wardrobe, 12 × 9",140400,108]], note:"Doors are not described. The design has sliding glass doors, so ask what this price covers."},
+  nipun:{s:"partial", add:true, lines:[["Wardrobe, 12 × 9",140400,108]], note:"Doors are not described. The design has sliding glass doors, so ask what this price covers."},
   classic:{s:"full", lines:[["Modular wardrobe, Century ply, Aristo, 9.6 × 12",178560,115.2]], note:"Aristo makes sliding door systems, but the quote does not say sliding or glass. Their terms also charge Aristo and glass as extras."}}},
  {id:"mdress", room:"master", name:"Dressing mirror and passage storage", design:"Tall lit mirror, plus cabinet in the passage by the toilet", v:{
   dlife:{s:"partial", lines:[["Frameless mirror, 50 × 120 cm",9932,6.5]], note:"Mirror only. No passage cabinet."},
@@ -345,11 +347,11 @@ items: [
   william:{s:"full", lines:[["Bed, lump sum",50000,null]], note:"Listed under GBR. Quote does not say fold-down. Confirm."},
   greenview:{s:"bundled", lines:[["Head wall panelling with laminate, 5.5 × 2",5280,11]], note:"The bed is in the wardrobe price. This is only the panel behind it."},
   naisthika:{s:"full", lines:[["Foldable bed with storage, lump sum",85000,null]], note:"Ask for the brand and warranty of the lift mechanism."},
-  infinite:{s:"partial", lines:[["Murphy bed hardware",18000,null]], note:"Hardware only. The bed itself is not listed. Ask if it is part of the wardrobe price."},
+  infinite:{s:"unclear", lines:[["Murphy bed hardware",18000,null]], note:"Hardware only. Their 99 sq ft of office storage is the same as Nipun’s, which includes the bed, so no estimate is added. Ask."},
   decor:{s:"full", lines:[["Murphy bed",68000,null]], note:"Ask for the brand and warranty of the lift mechanism."},
   oriva:{s:"full", lines:[["Office room foldable bed, 39 sq ft",48750,39]], note:"Ask for the brand and warranty of the lift mechanism, and if it is in this price."},
   nipun:{s:"bundled", lines:[["Headboard, frame, 5 × 2",13000,10]], note:"The bed is in the wardrobe price. This is only the headboard. Ask for the brand and warranty of the lift mechanism."},
-  classic:{s:"partial", lines:[["Bed hardware, lump sum",20000,null]], note:"Hardware only. The bed itself is not listed. Ask if it is part of the wardrobe price."}}},
+  classic:{s:"unclear", lines:[["Bed hardware, lump sum",20000,null]], note:"Hardware only. Their 144 sq ft wardrobe is big enough to include the bed, so no estimate is added. Ask."}}},
  {id:"odesk", room:"office", name:"Work desk", design:"Two-person desk with three-drawer unit", v:{
   dlife:{s:"full", lines:[["32 mm panels, 405 × 55 cm",31673,24],["Drawer cabinet, 180 × 17 cm",8695,3.3],["Soft-close drawers, 4",14920,null]]},
   elevated:{s:"full", lines:[["Working unit, veneer, 8 × 2.5",32000,20]]},
@@ -490,7 +492,10 @@ extras: [
  {v:"classic", text:"Kitchen countertop and wall stone", amt:130000}
 ],
 
-unquoted: ["Countertops, granite and wall tiles, which you will choose later (some vendors quoted ₹55,000 to ₹1,30,000)","Curtains and blinds (only DLIFE, for 2 rooms)","Wooden swing in the hall (Classic quotes ₹60,000)","Chimney, hob, oven, microwave and fridge","Sinks and taps (Nipun quotes ₹13,500 for the kitchen sink and wash basin, without taps)","Pendant lights and chandelier","Sofa, dining table and mattresses","Dark wood panel beside the sofa (for the sofa back wall, Decor Space quotes ₹25,000, Nipun ₹35,000 and Classic ₹52,800)","Smart lock on the main door","Wall art and planters","Plumbing and civil work"],
+/* Saved entries that are not this vendor's price. The 5,000 is the mattress vendor's charge for headboard cushioning, as the owner confirmed. */
+ignore: {"gbedwall|greenview":5000},
+
+unquoted: ["Headboard cushioning, about ₹5,000, usually done by the mattress vendor","Countertops, granite and wall tiles, which you will choose later (some vendors quoted ₹55,000 to ₹1,30,000)","Curtains and blinds (only DLIFE, for 2 rooms)","Wooden swing in the hall (Classic quotes ₹60,000)","Chimney, hob, oven, microwave and fridge","Sinks and taps (Nipun quotes ₹13,500 for the kitchen sink and wash basin, without taps)","Pendant lights and chandelier","Sofa, dining table and mattresses","Dark wood panel beside the sofa (for the sofa back wall, Decor Space quotes ₹25,000, Nipun ₹35,000 and Classic ₹52,800)","Smart lock on the main door","Wall art and planters","Plumbing and civil work"],
 
 /* rating: good | ask | risk | none */
 specs: [

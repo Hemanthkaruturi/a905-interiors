@@ -4,7 +4,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const lakh=n=>"₹"+(n/1e5).toFixed(2)+" lakh";
 const LABEL={full:"Priced",partial:"Partly covered",missing:"Not in quote",included:"Included",bundled:"Priced with another item",unclear:"Not stated"};
-let S={fill:"avg",room:"living",img:0,off:[],only:false,edits:{},done:{},ans:{},ask:"dlife"};
+let S={fill:"avg",room:"living",img:0,off:[],only:false,edits:{},done:{},ans:{},ask:"dlife",est:"on"};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast("This browser is not saving changes")}};
 const save=()=>{keep();changed()}; // changed() is in sync.js
@@ -15,21 +15,26 @@ const FULL=Object.keys(V);
 const gst=v=>1+(V[v].gst||0);
 function cell(it,v){
   const c=it.v[v]; if(!c) return null;
-  const e=S.edits[it.id+"|"+v], lines=c.lines||[];
-  const base={s:c.s,note:c.note,bundle:c.bundle,lines,amt:lines.reduce((a,l)=>a+l[1],0)};
+  const k=it.id+"|"+v, s=S.edits[k], e=s&&D.ignore[k]===s.amt?null:s, lines=c.lines||[];
+  const base={s:c.s,note:c.note,bundle:c.bundle,add:c.add,lines,amt:lines.reduce((a,l)=>a+l[1],0)};
   // Rate only from lines that have an area, so lump-sum fittings do not distort it
   const m=lines.filter(l=>l[2]!=null); base.sft=m.reduce((a,l)=>a+l[2],0); base.rate=base.sft?m.reduce((a,l)=>a+l[1],0)/base.sft:0;
-  if(e){base.edited=true;base.s=e.s;base.amt=e.amt;base.note=e.note||base.note;base.sft=e.sft||0;base.rate=e.sft?e.amt/e.sft:0;}
+  if(e){base.edited=true;base.add=false;base.low=!e.inc&&e.s==="full"&&e.amt<base.amt*.75?base.amt:0;base.s=e.s;base.amt=e.amt;base.note=e.note||base.note;base.sft=e.sft||0;base.rate=e.sft?e.amt/e.sft:0;}
   base.raw=base.amt;base.amt*=gst(v);base.rate*=gst(v);
   return base;
 }
+// The middle price, so one very high or very low quote does not pull the estimate
+const median=p=>{const s=[...p].sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const estOn=()=>S.est!=="off";
 function benchmark(it,mode=S.fill){
   const p=Object.keys(V).map(v=>cell(it,v)).filter(c=>c&&c.s==="full"&&!c.bundle&&c.amt>0).map(c=>c.amt);
   if(!p.length) return 0;
-  return mode==="low"?Math.min(...p):mode==="high"?Math.max(...p):p.reduce((a,b)=>a+b,0)/p.length;
+  return mode==="low"?Math.min(...p):mode==="high"?Math.max(...p):median(p);
 }
 function gap(it,v,mode){
+  if(!mode&&!estOn()) return 0;   // estimates switched off
   const c=cell(it,v); if(!c) return 0;
+  if(c.s==="partial"&&c.add) return it.add[mode||S.fill];
   if(c.s==="missing") return benchmark(it,mode);
   if(c.s==="partial") return Math.max(0,benchmark(it,mode)-c.amt);
   return 0;
@@ -45,35 +50,47 @@ const active=()=>Object.keys(V).filter(v=>!S.off.includes(v));
 
 /* ---- shared pieces ---- */
 const seg=(label,key,opts)=>`<span class="seg">${label}<div role="group" aria-label="${label}">${opts.map(([v,t])=>`<button data-set="${key}" data-val="${v}" aria-pressed="${String(S[key])===v}">${t}</button>`).join("")}</div></span>`;
-const settings=()=>seg("Fill missing items with","fill",[["low","Lowest price"],["avg","Average"],["high","Highest price"]])+`<span class="check">All prices include GST</span>`;
+const settings=()=>seg("Estimates for missing work","est",[["on","On"],["off","Off"]])+(estOn()?seg("Fill missing items with","fill",[["low","Lowest price"],["avg","Typical price"],["high","Highest price"]]):"")+`<span class="check">All prices include GST</span>`;
 const vendorChecks=()=>Object.keys(V).map(v=>`<label class="check"><input type="checkbox" data-vendor="${v}" ${S.off.includes(v)?"":"checked"}> ${esc(V[v].short)}</label>`).join("");
 function head(vs,sub){return `<div class="row vh"><div class="nm"><b>Compare</b><small>${sub}</small></div>${vs.map(v=>`<div><b>${esc(V[v].short)}</b><small>${esc(V[v].core)}</small></div>`).join("")}</div>`}
 
 /* ---- pages ---- */
+function estTable(){
+  const rows=D.items.map(i=>{const who=FULL.filter(v=>gap(i,v)>0); if(!who.length) return "";
+    const ad=who.filter(v=>cell(i,v).add), n=FULL.filter(v=>{const c=cell(i,v);return c.s==="full"&&!c.bundle&&c.amt>0}).length, m=x=>inr(ad.length?i.add[x]:benchmark(i,x));
+    return `<tr><th scope="row">${esc(i.name)}${ad.length?", "+esc(i.add.why):""}, ${esc(roomName(i.room).split(":")[0].toLowerCase())}</th><td>${m("avg")}</td><td>${m("low")} to ${m("high")}</td><td>${ad.length?4:n}</td><td>${who.map(v=>`${esc(V[v].short)} ${inr(gap(i,v))}`).join(", ")}</td></tr>`}).join("");
+  return `<section><h2>Where the estimates come from</h2><p class="sub">The typical price is the middle one, so a single very high or low quote does not pull it. A partly covered item gets only the difference. Nothing is added where another line in the quote probably covers the work. The fewer the prices, the weaker the estimate.</p>
+  <details><summary>See every estimate</summary><div class="scroll"><table class="plain fit est-t"><thead><tr><th scope="col">Missing work</th><th scope="col">Typical price</th><th scope="col">Lowest to highest</th><th scope="col">Prices used</th><th scope="col">Added now for</th></tr></thead><tbody>${rows}</tbody></table></div></details></section>`;
+}
 function pageTotals(){
   const r=FULL.map(v=>({v,...totals(v)})), byQ=[...r].sort((a,b)=>a.printed-b.printed), byT=[...r].sort((a,b)=>a.t-b.t);
   const cheapQ=byQ[0], cheapT=byT[0], worstT=byT.at(-1), max=worstT.t;
-  const h=cheapQ.v===cheapT.v?`${V[cheapT.v].short} is cheapest, even after adding what they left out`
+  const t0=byT[0],t1=byT[1],on=estOn(), near=byT.filter(x=>x.t<t0.t*1.03).map(x=>V[x.v].short), close=near.length>1;
+  const h=!on?`${V[t0.v].short} has the lowest quote, before adding what vendors left out`
+    :close?`${near.slice(0,-1).join(", ")} and ${near.at(-1)} are too close to call for the same work`
+    :cheapQ.v===cheapT.v?`${V[cheapT.v].short} is cheapest, even after adding what they left out`
     :cheapQ.v===worstT.v?`${V[cheapQ.v].short} has the lowest quote, but costs the most once the missing work is added`
     :`${V[cheapQ.v].short} has the lowest quote, but ${V[cheapT.v].short} costs less for the same work`;
   const low=Object.fromEntries(FULL.map(v=>[v,[totals(v,"low").t,totals(v,"high").t]]));
   const ranks=["low","avg","high"].map(m=>FULL.map(v=>[v,totals(v,m).t]).sort((a,b)=>a[1]-b[1])[0][0]);
   const steady=ranks.every(x=>x===ranks[0]);
   const rate=(id,v)=>{const c=cell(D.items.find(i=>i.id===id),v);return c&&c.rate&&c.s!=="bundled"?inr(c.rate)+(c.bundle?"*":""):"–"};
-  const t0=byT[0],t1=byT[1];
+  const odd=D.items.flatMap(i=>FULL.map(v=>({i,v,c:cell(i,v)}))).filter(x=>x.c&&x.c.low);
   return `<h1>${h}</h1>
-  <p class="lead">Each vendor priced a different list. Here all ${FULL.length} are measured against the same ${D.items.length} items from your designs. Missing items are filled with what other vendors charge.</p>
+  <p class="lead">Each vendor priced a different list. Here all ${FULL.length} are measured against the same ${D.items.length} items from your designs. ${on?"Missing items are filled with what other vendors charge.":"Estimates are off, so vendors are ranked only on prices they gave. A low total can simply mean more work was left out, so check the missing count."}</p>
   <div class="controls">${settings()}</div>
+  ${odd.map(x=>`<p class="warn"><b>Check this entry:</b> ${esc(V[x.v].name)}, ${esc(x.i.name.toLowerCase())} (${esc(roomName(x.i.room).toLowerCase())}). You entered ${inr(x.c.amt)}, but their quote says ${inr(x.c.low*gst(x.v))}. The total uses your entry, so it may be ${inr(x.c.low*gst(x.v)-x.c.amt)} too low. <button class="btn" data-item="${x.i.id}" data-v="${x.v}">Open this price</button></p>`).join("")}
   <div class="bars">${byT.map(x=>`<div class="bar"><div><b>${esc(V[x.v].name)}</b><small>${x.miss} missing, ${x.part} partly covered</small></div>
-    <div class="track" role="img" aria-label="Quoted ${inr(x.q)}, estimated for gaps ${inr(x.g)}"><i class="q" style="width:${x.q/max*100}%" title="Quoted for this scope: ${inr(x.q)}"></i><i class="g" style="width:${x.g/max*100}%" title="Estimate for gaps: ${inr(x.g)}"></i></div>
+    <div class="track" role="img" aria-label="Quoted ${inr(x.q)}${on?`, estimated for gaps ${inr(x.g)}`:""}"><i class="q" style="width:${x.q/max*100}%" title="Quoted for this scope: ${inr(x.q)}"></i>${x.g>0?`<i class="g" style="width:${x.g/max*100}%" title="Estimate for gaps: ${inr(x.g)}"></i>`:""}</div>
     <div class="tot">${lakh(x.t)}</div></div>`).join("")}
-    <div class="key"><span><i class="q"></i>Quoted by the vendor</span><span><i class="g"></i>Estimate for work they left out</span></div></div>
+    <div class="key"><span><i class="q"></i>Quoted by the vendor</span>${on?`<span><i class="g"></i>Estimate for work they left out</span>`:""}</div></div>
   <div class="scroll"><table class="plain fit"><thead><tr><th scope="col">How the total is built</th>${FULL.map(v=>`<th scope="col">${esc(V[v].name)}</th>`).join("")}</tr></thead><tbody>
-   ${[["Total of their quoted items","before",1],["Less special discount on the whole bill","dis",-1],["Add 18% GST, only DLIFE charges it extra","gst",1],["Less items outside this comparison","ex",-1],["Add estimate for missing work","g",1]].map(([t,k,sg])=>`<tr><th scope="row">${t}</th>${FULL.map(v=>`<td>${sg<0&&totals(v)[k]?"− ":""}${inr(totals(v)[k])}</td>`).join("")}</tr>`).join("")}
-   <tr class="sum"><th scope="row">Cost for the same work</th>${FULL.map(v=>`<td>${inr(totals(v).t)}</td>`).join("")}</tr>
-   <tr><th scope="row">Range, if gaps cost the lowest or highest price</th>${FULL.map(v=>`<td>${lakh(low[v][0])} to ${lakh(low[v][1])}</td>`).join("")}</tr></tbody></table></div>
-  <p class="sub"><b>Read these totals as a guide, not a final price.</b> Each vendor used their own sizes and materials. William’s total leaves out the extra charge for sliding glass wardrobe doors and a handleless kitchen, and DLIFE’s and Naisthika’s have laminate doors. Oriva says glass comes where the design shows it, but not that the wardrobe doors slide. Nipun does not describe the doors, so its total may be too low: Greenview charges ₹95,040 for sliding glass doors. Classic names Aristo, but may charge it as an extra. DLIFE’s ₹30,000 discount (before GST) is counted here, but not in the room by room prices. ${V[t0.v].short} is ${lakh(t1.t-t0.t)} below ${V[t1.v].short}, but remember that Elevated prices mostly veneer while the others mostly price laminate.</p><p class="sub">${steady?`${V[ranks[0]].short} stays cheapest whichever way the gaps are filled.`:"The cheapest vendor changes depending on how the gaps are filled, so treat the ranking as open until the vendors reply."} Set aside: ${D.extras.map(e=>`${esc(e.text.toLowerCase())} (${V[e.v].short}, ${inr(e.amt*gst(e.v))})`).join("; ")}. DLIFE’s printed total is ₹3 higher than its lines because of rounding.</p>
+   ${[["Total of their quoted items","before",1],["Less special discount on the whole bill","dis",-1],["Add 18% GST, only DLIFE charges it extra","gst",1],["Less items outside this comparison","ex",-1],...(on?[["Add estimate for missing work","g",1]]:[])].map(([t,k,sg])=>`<tr><th scope="row">${t}</th>${FULL.map(v=>`<td>${sg<0&&totals(v)[k]?"− ":""}${inr(totals(v)[k])}</td>`).join("")}</tr>`).join("")}
+   <tr class="sum"><th scope="row">${on?"Cost for the same work":"Quoted for this comparison"}</th>${FULL.map(v=>`<td>${inr(totals(v).t)}</td>`).join("")}</tr>
+   ${on?`<tr><th scope="row">Range, if gaps cost the lowest or highest price</th>${FULL.map(v=>`<td>${lakh(low[v][0])} to ${lakh(low[v][1])}</td>`).join("")}</tr>`:""}</tbody></table></div>
+  <p class="sub"><b>Read these totals as a guide, not a final price.</b> Each vendor used their own sizes and materials. ${on?"DLIFE, William, Naisthika and Nipun do not quote sliding glass doors for the master wardrobe, so an estimate is added for them.":"DLIFE, William, Naisthika and Nipun do not quote sliding glass doors for the master wardrobe."} William also charges extra for a handleless kitchen. Oriva says glass comes where the design shows it, but not that the wardrobe doors slide. Classic names Aristo, but may charge it as an extra. DLIFE’s ₹30,000 discount (before GST) is counted here, but not in the room by room prices. ${V[t0.v].short} is ${lakh(t1.t-t0.t)} below ${V[t1.v].short}, but remember that Elevated prices mostly veneer while the others mostly price laminate.</p><p class="sub">${!on?"":steady?`${V[ranks[0]].short} stays cheapest whichever way the gaps are filled.`:"The cheapest vendor changes depending on how the gaps are filled, so treat the ranking as open until the vendors reply."} Set aside: ${D.extras.map(e=>`${esc(e.text.toLowerCase())} (${V[e.v].short}, ${inr(e.amt*gst(e.v))})`).join("; ")}. DLIFE’s printed total is ₹3 higher than its lines because of rounding.</p>
 
+  ${on?estTable():""}
   <section><h2>Price for the same size</h2><p class="sub">Rate per sq ft of front area, including GST. This is the fairest check on price, because it ignores who measured more. DLIFE includes delivery in its rates. *Greenview’s kitchen rate also covers the loft, drawers and fittings, and Classic’s crockery rate also covers the pooja unit. Master wardrobe rates include glass doors for Elevated, Greenview, Infinite and Decor Space.</p>
   <div class="scroll"><table class="plain fit"><thead><tr><th scope="col">Item</th>${FULL.map(v=>`<th scope="col">${esc(V[v].short)}</th>`).join("")}</tr></thead><tbody>
   ${["mward","gward","kbase","kwall","ktall","crockery"].map(id=>`<tr><th scope="row">${esc(D.items.find(i=>i.id===id).name)}, ${id[0]==="m"?"master":id[0]==="g"?"guest":id==="crockery"?"dining":"kitchen"}</th>${FULL.map(v=>`<td>${rate(id,v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
@@ -108,12 +125,12 @@ function pageRooms(){
     const its=D.items.filter(i=>i.room===r.id&&(!S.only||vs.some(v=>{const c=cell(i,v);return c&&(c.s==="missing"||c.s==="partial"||c.s==="unclear")})));
     if(!its.length) continue;
     body+=`${all?`<div class="sec"><h2>${esc(r.name)}</h2></div>`:""}${its.map(i=>`<div class="row"><div class="nm"><strong>${esc(i.name)}</strong><small>${esc(i.design)}</small></div>${vs.map(v=>cellHtml(i,v)).join("")}</div>`).join("")}
-    <div class="row tot-row"><div class="nm">${S.only?"Total of items shown":"Total"}, with estimates</div>${vs.map(v=>{let q=0,g=0;its.forEach(i=>{const c=cell(i,v);if(c){q+=c.amt;g+=gap(i,v)}});return `<div data-n="${esc(V[v].short)}">${its.some(i=>i.v[v])?inr((q+g)):"–"}${g>0?`<small class="est" style="font-weight:400">${inr(q)} quoted</small>`:""}</div>`}).join("")}</div>`;
+    <div class="row tot-row"><div class="nm">${S.only?"Total of items shown":"Total"}, ${estOn()?"with estimates":"as quoted"}</div>${vs.map(v=>{let q=0,g=0;its.forEach(i=>{const c=cell(i,v);if(c){q+=c.amt;g+=gap(i,v)}});return `<div data-n="${esc(V[v].short)}">${its.some(i=>i.v[v])?inr((q+g)):"–"}${g>0?`<small class="est" style="font-weight:400">${inr(q)} quoted</small>`:""}</div>`}).join("")}</div>`;
   }
   const img=room.imgs[S.img]||room.imgs[0];
   return `<h1>${all?"All rooms":esc(room.name)}</h1>
   <div class="roomtop"><div><div class="plan"><img src="img/plan.png" alt="Floor plan of the flat">${D.rooms.filter(r=>r.box).map(r=>`<button class="${r.id}" data-room="${r.id}" aria-pressed="${!all&&r.id===room.id}" aria-label="${esc(r.name)}" title="${esc(r.name)}" style="left:${r.box[0]}%;top:${r.box[1]}%;width:${r.box[2]}%;height:${r.box[3]}%">${r.id==="foyer"?"Entrance":""}</button>`).join("")}</div><p class="sub">Select a room on the plan.</p></div>
-  <div>${!all&&img?`<a href="img/${img}.jpg" target="_blank" title="Open full size"><img class="big" src="img/${img}.jpg" alt="Design view of ${esc(room.name.toLowerCase())}"></a><div class="thumbs">${room.imgs.length>1?room.imgs.map((n,i)=>`<button data-img="${i}" aria-pressed="${n===img}" aria-label="View ${i+1}"><img src="img/${n}.jpg" alt="" loading="lazy"></button>`).join(""):""}</div>`:`<h2>${all?"Every item, side by side":"Work that covers the full flat"}</h2><p class="sub">${all?"Pick a room to see its design views.":"Ceiling, wiring, lights, paint, stone, transport and cleaning."}</p>`}</div></div>
+  <div>${!all&&img?`<a href="img/${img}.jpg" target="_blank" title="Open full size"><img class="big" src="img/${img}.jpg" alt="Design view of ${esc(room.name.toLowerCase())}"></a><div class="thumbs">${room.imgs.length>1?room.imgs.map((n,i)=>`<button data-img="${i}" aria-pressed="${n===img}" aria-label="View ${i+1}"><img src="img/${n}.jpg" alt="" loading="lazy"></button>`).join(""):""}</div>`:`<h2>${all?"Every item, side by side":"Work that covers the full flat"}</h2><p class="sub">${all?"Pick a room to see its design views.":"Ceiling, wiring, lights, paint, transport and cleaning."}</p>`}</div></div>
   <div class="chips">${D.rooms.map(r=>`<button data-room="${r.id}" aria-pressed="${!all&&r.id===room.id}">${esc(r.name)}</button>`).join("")}<button data-room="all" aria-pressed="${all}">All rooms</button></div>
   <div class="controls">${vendorChecks()}<label class="check"><input type="checkbox" data-toggle="only" ${S.only?"checked":""}> Show only gaps</label></div><div class="controls" style="margin-top:0">${settings()}</div>
   ${vs.length?`<div class="cmp${vs.length>4?" many":""}" style="--n:${vs.length}">${head(vs,"Select a price to see the original lines or enter a new one")}${body||`<div class="sec"><p>No gaps in this room. Turn off “Show only gaps” to see its items.</p></div>`}</div>`:`<p class="lead">Select at least one vendor to compare.</p>`}`;
@@ -151,7 +168,7 @@ function pageAsk(){
   return `<h1>What to ask each vendor</h1><p class="lead">Fill this in while you talk to them. Prices go into the totals, and material answers appear under Materials and terms.</p>
   <div class="chips">${Object.keys(V).map(k=>`<button data-ask="${k}" aria-pressed="${k===v}">${esc(V[k].name)}</button>`).join("")}</div>
   <div class="askgrid"><div>
-   <h2>Prices to get</h2><p class="sub">${g?"Enter prices before GST. The app adds 18% for DLIFE.":"Enter the final price, including GST."} Until you enter one, the total uses an estimate from the other vendors.</p>
+   <h2>Prices to get</h2><p class="sub">${g?"Enter prices before GST. The app adds 18% for DLIFE.":"Enter the final price, including GST."} ${estOn()?"Until you enter one, the total uses an estimate from the other vendors, unless another line probably covers it.":"Estimates are off, so missing prices are not in the total."}</p>
    <div class="fills">${rows.map(price).join("")}</div>
    <h2>Materials to confirm</h2><p class="sub">Ask for brand, grade and thickness, not only “good quality”.</p>
    ${D.materials.map(gr=>`<h3 class="gh">${esc(gr.group)}</h3><div class="fills">${gr.rows.map(mat).join("")}</div>`).join("")}
@@ -159,7 +176,7 @@ function pageAsk(){
    <h2>Good to settle before signing</h2>${list(2)}
    <h2>Ask every vendor</h2>${list(3)}</div>
   <aside class="side"><h3>${esc(V[v].name)}</h3><p>${esc(V[v].contact)}</p>
-   <dl id="counts"><dt>Total for the same work</dt><dd data-c="t">${n.t}</dd><dt>Prices still needed</dt><dd data-c="p">${n.p}</dd><dt>Materials to confirm</dt><dd data-c="m">${n.m}</dd><dt>Questions open</dt><dd data-c="q">${n.q}</dd></dl>
+   <dl id="counts"><dt>${estOn()?"Total for the same work":"Total as quoted"}</dt><dd data-c="t">${n.t}</dd><dt>Prices still needed</dt><dd data-c="p">${n.p}</dd><dt>Materials to confirm</dt><dd data-c="m">${n.m}</dd><dt>Questions open</dt><dd data-c="q">${n.q}</dd></dl>
    <hr><h3>Send as a message</h3><p>Only what is still open is included, and never another vendor’s price.</p>
    <button class="btn main" data-copy="all">Copy everything</button><button class="btn" data-copy="mat">Copy materials only</button><button class="btn" data-copy="price">Copy missing prices only</button>
    <hr><h3>Blank quote form</h3><p>All ${D.items.length} items, for every vendor to fill in the same way.</p><button class="btn" data-act="form">Download form (Excel CSV)</button>
@@ -173,7 +190,7 @@ function openCell(id,v){
   $("#dlg").innerHTML=`<div class="dh"><div><h2>${esc(it.name)}</h2><p class="sub">${esc(V[v].name)}</p></div><button class="btn" data-act="close">Close</button></div>
   <p><b>In your design:</b> ${esc(it.design)}</p>
   ${orig.lines?`<table class="plain"><thead><tr><th>In their quotation</th><th>Sq ft</th><th>Amount</th></tr></thead><tbody>${orig.lines.map(l=>`<tr><td>${esc(l[0])}</td><td>${l[2]||"–"}</td><td>${inr(l[1])}</td></tr>`).join("")}</tbody></table>`:`<p class="sub">No price for this in their quotation.</p>`}
-  ${orig.note?`<p class="sub">${esc(orig.note)}</p>`:""}${g>0?`<p class="sub">Estimate added: ${inr(g)}. Other vendors’ ${S.fill==="avg"?"average":S.fill==="low"?"lowest price":"highest price"} for this item is ${inr(b)}.</p>`:""}<p class="sub">Source: ${esc(V[v].file)}. ${V[v].gst?`Lines above are before GST. With 18% GST, this item is ${inr(c.amt)}.`:"Price includes GST."}</p>
+  ${orig.note?`<p class="sub">${esc(orig.note)}</p>`:""}${g>0?`<p class="sub">Estimate added: ${inr(g)}${c.add?` for ${esc(it.add.why)}, from what other vendors charge for them`:`. Other vendors’ ${S.fill==="avg"?"typical price":S.fill==="low"?"lowest price":"highest price"} for this item is ${inr(b)}`}.</p>`:""}<p class="sub">Source: ${esc(V[v].file)}. ${V[v].gst?`Lines above are before GST. With 18% GST, this item is ${inr(c.amt)}.`:"Price includes GST."}</p>
   <form id="ed" data-item="${id}" data-v="${v}"><h3>Enter a revised price</h3><label>Coverage<select name="s">${Object.entries(LABEL).map(([k,t])=>`<option value="${k}" ${k===(c.s==="missing"&&!c.edited?"full":c.s)?"selected":""}>${t}</option>`).join("")}</select></label>
   <label>${V[v].gst?"Amount before GST, in rupees (18% is added for you)":"Final amount including GST, in rupees"}<input name="amt" type="number" min="0" step="1" value="${c.raw||""}"></label><label>Area in sq ft, if given<input name="sft" type="number" min="0" step="any" value="${c.sft?Math.round(c.sft*10)/10:""}"></label><label>Note<input name="note" maxlength="300" value="${c.edited?esc(S.edits[id+"|"+v].note):""}"></label>
   <div class="acts"><button class="btn main">Save price</button>${c.edited?`<button type="button" class="btn" data-act="undo" data-k="${id}|${v}">Go back to original quote</button>`:""}</div></form>`;
