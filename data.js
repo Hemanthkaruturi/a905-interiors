@@ -510,33 +510,48 @@ items: [
 
 /* Quoted, but not part of the woodwork-and-finishing scope being compared. */
 extras: [
- {v:"dlife", text:"Balcony storage cabinets, 2", amt:16924},
- {v:"greenview", text:"Balcony PVC ceiling", amt:25200},
- {v:"greenview", text:"Kitchen wash utility cabinet", amt:8640},
- {v:"elevated", text:"Bathroom vanities with mirror, 3", amt:36000},
- {v:"infinite", text:"Kitchen utility box", amt:8100},
- {v:"decor", text:"Sofa back wall highlighting", amt:25000},
- {v:"decor", text:"Utility storage", amt:5800},
- {v:"decor", text:"Balcony PVC ceiling, 295 sq ft", amt:35400},
- {v:"oriva", text:"Balcony PVC ceiling", amt:28800}, /* quote only says PVC ceiling */
- {v:"nipun", text:"Sofa back panel", amt:27000},
- {v:"nipun", text:"Photo frame wall decor behind the sofa", amt:8000},
- {v:"nipun", text:"PVC ceiling, 300 sq ft", amt:45000}, /* no location given; probably the balcony */
- {v:"nipun", text:"Mesh door for the utility", amt:15000},
- {v:"nipun", text:"Kitchen sink", amt:9500},
- {v:"nipun", text:"Wash basin", amt:4000},
- {v:"classic", text:"Sofa background", amt:52800},
- {v:"classic", text:"Hanging swing in the hall", amt:60000},
- {v:"faithwood", text:"Full height curtains, 200 sq ft", amt:110000},
- {v:"faithwood", text:"Roman blinds, 75 sq ft", amt:26250},
- {v:"faithwood", text:"6 ceiling fans and 3 exhaust fans", amt:39600},
- {v:"faithwood", text:"Kitchen sink and tap", amt:15000},
+ {v:"dlife", k:"balcony", text:"Balcony storage cabinets, 2", amt:16924},
+ {v:"greenview", k:"pvc", text:"Balcony PVC ceiling", amt:25200, sft:180},
+ {v:"greenview", k:"utility", text:"Kitchen wash utility cabinet", amt:8640},
+ {v:"elevated", k:"bath", text:"Bathroom vanities with mirror, 3", amt:36000},
+ {v:"infinite", k:"utility", text:"Kitchen utility box", amt:8100},
+ {v:"decor", k:"sofa", text:"Sofa back wall highlighting", amt:25000},
+ {v:"decor", k:"utility", text:"Utility storage", amt:5800},
+ {v:"decor", k:"pvc", text:"Balcony PVC ceiling, 295 sq ft", amt:35400, sft:295},
+ {v:"oriva", k:"pvc", text:"Balcony PVC ceiling", amt:28800}, /* quote only says PVC ceiling */
+ {v:"nipun", k:"sofa", text:"Sofa back panel", amt:27000},
+ {v:"nipun", k:"sofa", text:"Photo frame wall decor behind the sofa", amt:8000},
+ {v:"nipun", k:"pvc", text:"PVC ceiling, 300 sq ft", amt:45000, sft:300}, /* no location given; probably the balcony */
+ {v:"nipun", k:"mesh", text:"Mesh door for the utility", amt:15000},
+ {v:"nipun", k:"sink", text:"Kitchen sink", amt:9500},
+ {v:"nipun", k:"sink", text:"Wash basin", amt:4000},
+ {v:"classic", k:"sofa", text:"Sofa background", amt:52800},
+ {v:"classic", k:"swing", text:"Hanging swing in the hall", amt:60000},
+ {v:"faithwood", k:"curtain", text:"Full height curtains, 200 sq ft", amt:110000},
+ {v:"faithwood", k:"curtain", text:"Roman blinds, 75 sq ft", amt:26250},
+ {v:"faithwood", k:"fans", text:"6 ceiling fans and 3 exhaust fans", amt:39600},
+ {v:"faithwood", k:"sink", text:"Kitchen sink and tap", amt:15000},
  /* stone and tiles: the owner will choose and pay for these separately (decided 30 Dec 2026) */
- {v:"greenview", text:"Tiles, quartz and granite", amt:70000},
- {v:"oriva", text:"Tiles and granite", amt:93000},
- {v:"nipun", text:"Granite and tiles with laying", amt:55000},
- {v:"classic", text:"Kitchen countertop and wall stone", amt:130000},
- {v:"faithwood", text:"Quartz and tiles", amt:140500}
+ {v:"greenview", k:"stone", text:"Tiles, quartz and granite", amt:70000},
+ {v:"oriva", k:"stone", text:"Tiles and granite", amt:93000},
+ {v:"nipun", k:"stone", text:"Granite and tiles with laying", amt:55000},
+ {v:"classic", k:"stone", text:"Kitchen countertop and wall stone", amt:130000},
+ {v:"faithwood", k:"stone", text:"Quartz and tiles", amt:140500}
+],
+
+/* What the extras are, in the order shown. note = vendors who cover it in another way. */
+extraKinds: [
+ {k:"stone", name:"Countertops, granite and tiles", note:"You will choose and pay for these separately."},
+ {k:"pvc", name:"PVC ceiling, mostly for the balcony"},
+ {k:"sofa", name:"Sofa back wall", note:"Faithwood includes it with the kitchen arch. Infinite will price it after the design."},
+ {k:"curtain", name:"Curtains and blinds"},
+ {k:"fans", name:"Ceiling and exhaust fans", note:"Greenview includes these with its lights."},
+ {k:"sink", name:"Kitchen sink and wash basin"},
+ {k:"utility", name:"Kitchen utility cabinet"},
+ {k:"mesh", name:"Mesh door for the utility"},
+ {k:"balcony", name:"Balcony storage"},
+ {k:"bath", name:"Bathroom vanities"},
+ {k:"swing", name:"Hanging swing in the hall"}
 ],
 
 /* Saved entries that are not this vendor's price. The 5,000 is the mattress vendor's charge for headboard cushioning, as the owner confirmed.
