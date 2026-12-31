@@ -11,7 +11,7 @@
    lines:  [text from the quote, amount in rupees, billed sq ft; null = no area; 0 = counts in the rate but adds no area] */
 window.DATA = {
 vendors: {
-  dlife:    {name:"DLIFE Interiors", short:"DLIFE", contact:"Dippta Saha", date:"29 Dec 2026", total:1465120, discount:30000, /* special discount on the whole bill, before GST */ gst:0.18, /* added on top; every other vendor includes GST, as the owner confirmed */ file:"10 DLIFE Interiors Revised Quote 29-Dec-2026.pdf", type:"Factory-made, national company", core:"Fibreboard, with some plywood and PVC board"},
+  dlife:    {name:"DLIFE Interiors", short:"DLIFE", contact:"Dippta Saha", date:"31 Dec 2026", /* from the file name; the document still says 13 Dec */ total:1431222, discount:30000, /* special discount on the whole bill, before GST */ gst:0.18, /* added on top; every other vendor includes GST, as the owner confirmed */ file:"18 DLIFE Interiors Revised Quote 2 31-Dec-2026.pdf", type:"Factory-made, national company", core:"Fibreboard, with some plywood and PVC board"},
   elevated: {name:"Elevated Interio", short:"Elevated", contact:"Sunil Kumar", date:"Dec 2026", total:2029110, /* PDF prints 20,79,110; 50,000 is paid separately by the owner and left out */ file:"02 Sunil Kumar Quote Dec-2026.pdf", type:"Local contractor", core:"710 BWP plywood, veneer finish"},
   william:  {name:"William Designs", short:"William", contact:"No name or number on quote", date:"29 Dec 2026", total:1861600, file:"11 William Interiors Revised Quote 29-Dec-2026.pdf", type:"Local design firm", core:"710 BWP plywood, 16 mm, laminate or veneer finish"},
   greenview:{name:"Greenview Interiors", short:"Greenview", contact:"Sudarshan Reddy", date:"25 and 27 Dec 2026", total:1810580, /* 15,98,580 (27 Dec revision) + 2,12,000 (file 05). Files 03 and 04 are older versions and are not counted. */ file:"Greenview revised quote of 27-Dec-2026, and 05 Misc Works Quote for paint, stone, wiring and lights", type:"Local design firm", core:"710 marine plywood, 19 mm, laminate finish"},
@@ -19,8 +19,9 @@ vendors: {
   infinite: {name:"Infinite Interiors", short:"Infinite", contact:"No contact person on quote", date:"28 Dec 2026", total:1744182, /* price includes GST as negotiated by the owner; the quote does not mention it */ file:"08 Infinite Interiors Quote 28-Dec-2026.pdf", type:"Local design firm", core:"710 BWP plywood, laminate finish"},
   decor:    {name:"Decor Space Interio", short:"Decor Space", contact:"No contact person on quote", date:"30 Dec 2026", /* from the file name; the document still says 28 Dec and INV-594, like the first version */ total:1758300, /* shows GST as 0%; treated as included, like the other local vendors */ file:"14 Decor Space Interio Revised Quote 30-Dec-2026.pdf", type:"Local design firm", core:"710 BWP Gurjan plywood, laminate finish, acrylic kitchen"},
   oriva:    {name:"Oriva Living", short:"Oriva", contact:"No name or number on quote", date:"30 Dec 2026", /* from the file name; the quote has no date */ total:1849925, /* treated as including GST, like the other local vendors; the quote says "GST, if applicable, will be shown in the final invoice" */ file:"12 Oriva Living Quote 30-Dec-2026.pdf", type:"Local design firm", core:"710 BWP Gurjan plywood, 18 mm, laminate finish"},
-  nipun:    {name:"Nipun Interiors", short:"Nipun", contact:"No contact person on quote", date:"30 Dec 2026", total:1560570, /* the quote does not mention GST; treated as included, like the other local vendors */ file:"13 Nipun Interiors Quote 30-Dec-2026.pdf", type:"Local design firm", core:"BWP plywood, 18 mm, Gurjan or Century Sainik, laminate finish"},
-  classic:  {name:"Classic Interio", short:"Classic", contact:"Simhadri Surya Narayana", date:"30 Dec 2026", /* from the file name; the quote has no date */ total:2630650, /* GST row says "9%" and "NON", and adds nothing; treated as included, like the other local vendors */ file:"15 Classic Interio Quote 30-Dec-2026.pdf", type:"Local design firm", core:"BWP plywood, brand unclear, laminate finish, acrylic kitchen"}
+  nipun:    {name:"Nipun Interiors", short:"Nipun", contact:"No contact person on quote", date:"31 Dec 2026", total:1700770, /* the quote does not mention GST; treated as included, like the other local vendors */ file:"16 Nipun Interiors Revised Quote 31-Dec-2026.pdf", type:"Local design firm", core:"BWP plywood, 18 mm, Gurjan or Century Sainik, laminate finish"},
+  classic:  {name:"Classic Interio", short:"Classic", contact:"Simhadri Surya Narayana", date:"30 Dec 2026", /* from the file name; the quote has no date */ total:2630650, /* GST row says "9%" and "NON", and adds nothing; treated as included, like the other local vendors */ file:"15 Classic Interio Quote 30-Dec-2026.pdf", type:"Local design firm", core:"BWP plywood, brand unclear, laminate finish, acrylic kitchen"},
+  faithwood:{name:"Faithwood Interiors", short:"Faithwood", contact:"Umar Farooq", date:"31 Dec 2026", total:2526350, /* the quote says "GST 18% Excluding"; treated as included, like the other local vendors, until the owner confirms */ file:"17 Kokapet Vendor (Umar Farooq) Quote 31-Dec-2026.pdf", type:"Local design firm", core:"16 mm plywood, Century or equivalent, laminate finish, some veneer"}
 },
 
 rooms: [
@@ -46,7 +47,8 @@ items: [
   decor:{s:"partial", lines:[["Entry wood design, 63 sq ft",66150,63]], note:"Covers 63 sq ft, against 90 to 120 from most others. Ask about the textured wall and name board."},
   oriva:{s:"partial", lines:[["Main door panel, 66.5 sq ft",83125,66.5]], note:"Covers 66.5 sq ft, against 90 to 120 from most others. Ask about the textured wall and name board."},
   nipun:{s:"partial", lines:[["Main door elevation panel, 2 × 9",13500,18],["Main door elevation panel, 3 × 2",4500,6]], note:"Covers 24 sq ft, against 90 to 120 from most others. Ask about the textured wall and name board."},
-  classic:{s:"full", lines:[["Home entrance elevation, 8.6 × 11",94600,94.6]], note:"Board and finish not stated."}}},
+  classic:{s:"full", lines:[["Home entrance elevation, 8.6 × 11",94600,94.6]], note:"Board and finish not stated."},
+  faithwood:{s:"partial", lines:[["Main door panelling, new veneer and polish on the existing door, lump sum",28000,null]], note:"Covers the door itself. Wall panelling around it, textured wall and name board are not mentioned."}}},
  {id:"shoe", room:"foyer", name:"Shoe rack", design:"Low bench plus tall fluted cabinet with open shelves", v:{
   dlife:{s:"full", lines:[["Cabinet and shutter, A1 laminate on fibreboard, 90 × 100 cm",21155,9.7],["Laminated wall panel, 90 × 40 cm",2532,3.9]], note:"One 3 ft wide cabinet. The design has a bench and a tall unit."},
   elevated:{s:"full", lines:[["Shoe rack, veneer finish, 5 × 3",22500,15]]},
@@ -57,7 +59,8 @@ items: [
   decor:{s:"full", lines:[["Shoe storage, 18 sq ft",26100,18]]},
   oriva:{s:"full", lines:[["Shoe box, 17.5 sq ft",21875,17.5]]},
   nipun:{s:"full", lines:[["Shoe rack, 4 × 3",15000,12],["Shoe rack, 2.5 × 1.75",5468.75,4.375]], note:"Two units, but both are low. Check that the tall fluted cabinet is covered."},
-  classic:{s:"missing", note:"No shoe rack line. Ask if it is part of the entrance elevation."}}},
+  classic:{s:"missing", note:"No shoe rack line. Ask if it is part of the entrance elevation."},
+  faithwood:{s:"full", lines:[["Shoe rack, veneer finish",44000,20]], note:"₹2,200 per sq ft, the highest rate quoted."}}},
  /* ---------- Living ---------- */
  {id:"tvbase", room:"living", name:"TV base unit", design:"Floating low console with rounded ends, drawers and glass front", v:{
   dlife:{s:"full", lines:[["Cabinet with aluminium profile and glass shutter, 180 × 32 cm",17792,6.2],["Hafele drop-down fittings, 3 sets",2120,null]]},
@@ -69,7 +72,8 @@ items: [
   decor:{s:"full", lines:[["TV unit, 10 sq ft",14500,10]]},
   oriva:{s:"full", bundle:true, lines:[["TV cabinet, 114 sq ft",142500,114]], note:"One price for the base unit and wall panelling, read from the size."},
   nipun:{s:"full", bundle:true, lines:[["TV unit, box, 10 ft 11 in × 9",122812.5,98.25]], note:"One price for the base unit and wall panelling, read from the size."},
-  classic:{s:"full", bundle:true, lines:[["TV unit, 9.6 × 11",137280,105.6]], note:"One price for the base unit and wall panelling, read from the size."}}},
+  classic:{s:"full", bundle:true, lines:[["TV unit, 9.6 × 11",137280,105.6]], note:"One price for the base unit and wall panelling, read from the size."},
+  faithwood:{s:"full", lines:[["TV base unit, laminate, with glass shutters",15600,8]]}}},
  {id:"tvwall", room:"living", name:"TV wall panelling", design:"Full wall with arch, grooves and two textured art panels", v:{
   dlife:{s:"partial", lines:[["Laminated wall panel, 180 × 40 cm",5064,7.8],["Projected laminated panel, 70 × 90 cm",7681,6.8],["PVC wainscot moulding, 35 running metres",4166,null]], note:"About 15 sq ft of panel plus moulding. Elevated and William quote about 100 sq ft."},
   elevated:{s:"full", lines:[["TV wall panelling, POP punning / highlighter, 11 × 9",59400,99]], note:"POP and paint, not wood panelling. Ask if the textured art panels are included."},
@@ -80,10 +84,11 @@ items: [
   decor:{s:"full", lines:[["TV unit wall panelling, 80 sq ft",92000,80]], note:"Board and finish not stated. Ask if the textured art panels are included."},
   oriva:{s:"bundled", note:"In the TV base unit price. Ask if the textured art panels are included."},
   nipun:{s:"bundled", note:"In the TV base unit price. Ask if the textured art panels are included."},
-  classic:{s:"bundled", note:"In the TV base unit price. Ask if the textured art panels are included."}}},
+  classic:{s:"bundled", note:"In the TV base unit price. Ask if the textured art panels are included."},
+  faithwood:{s:"full", lines:[["TV wall panelling, ply framing with POP finish to match the wall",76500,90]], note:"POP finish, not wood. The textured art panels may be in the texture and wallpaper price. Ask."}}},
  /* ---------- Dining ---------- */
  {id:"wash", room:"dining", name:"Wash basin vanity and mirror", design:"Floating vanity with one drawer and arched mirror", v:{
-  dlife:{s:"full", lines:[["Vanity cabinet, PVC board and fibreboard, 90 × 60 cm",20194,5.8],["Frameless mirror on plywood, 60 × 60 cm",5959,3.9]], note:"Granite top is left out, with the other stone work."},
+  dlife:{s:"full", lines:[["Vanity cabinet, PVC board and fibreboard, 90 × 60 cm",20194,5.8],["Frameless mirror on plywood, 60 × 60 cm",5959,3.9]]},
   elevated:{s:"full", lines:[["Vanity unit, veneer finish, 3 × 2",10800,6]], note:"The mirror is priced inside the feature wall line."},
   william:{s:"missing"},
   greenview:{s:"full", lines:[["Vanity unit with LED mirror, 3 × 5",16200,15]]},
@@ -92,8 +97,11 @@ items: [
   decor:{s:"full", lines:[["Vanity, 4 sq ft",5800,4]], note:"No mirror mentioned. Ask if the arched mirror is in the glass work."},
   oriva:{s:"full", bundle:true, lines:[["Handwash unit, 57 sq ft",71250,57]], note:"57 sq ft is the whole wall, so it seems to cover the vanity and the wall behind it. Most others bill 4 to 15 sq ft for the vanity."},
   nipun:{s:"full", lines:[["Vanity unit, 2.5 × 2.75",8593.75,6.875],["Vanity mirror, lump sum",3000,null]], note:"The basin itself is priced separately at ₹4,000."},
-  classic:{s:"full", bundle:true, lines:[["Hand wash unit, 7 × 4",36400,28]], note:"7 ft high, so it seems to cover the vanity and the wall behind it. Mirror not mentioned."}}},
- {id:"washwall", room:"dining", name:"Wash area arch and wallpaper", design:"Curved archway with palm mural wallpaper behind the basin", v:{
+  classic:{s:"full", bundle:true, lines:[["Hand wash unit, 7 × 4",36400,28]], note:"7 ft high, so it seems to cover the vanity and the wall behind it. Mirror not mentioned."},
+  faithwood:{s:"full", lines:[["Vanity base unit and mirror as per design, lump sum",15000,null]]}}},
+ {id:"washwall", room:"dining", name:"Wash area arch and wallpaper", design:"Curved archway with palm mural wallpaper behind the basin",
+  /* Arch only: Elevated 10,000, Greenview 13,920, Nipun 15,000, Oriva 37,500. avg is the median. */
+  add:{low:10000,avg:14460,high:37500,n:4,why:"arch"}, v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Vanity arch, POP punning",10000,null],["Vanity wall panelling, wallpaper / mirror",25000,null]]},
   william:{s:"missing"},
@@ -102,10 +110,11 @@ items: [
   infinite:{s:"missing"},
   decor:{s:"partial", lines:[["Vanity wall highlight, lump sum",20000,null]], note:"Does not say if this is the palm wallpaper. Only one arch is quoted, and it is counted under the kitchen."},
   oriva:{s:"full", lines:[["Arch panel, 30 sq ft",37500,30]], note:"Matched to the wash area because Greenview bills 29 sq ft there. The wall behind the basin is in the handwash unit price. Palm wallpaper is not mentioned."},
-  nipun:{s:"partial", lines:[["Wall decor, vanity wall, lump sum",6000,null]], note:"Does not say if this is the palm wallpaper. The arch here is not quoted."},
-  classic:{s:"missing", note:"No arch or wallpaper line. The hand wash unit may cover the wall behind the basin."}}},
+  nipun:{s:"full", lines:[["Arch panelling, 20 × 1",15000,20],["Wall decor, vanity wall, lump sum",6000,null]], note:"The arch is new in the 31 December quote. Does not say if the wall decor is the palm wallpaper."},
+  classic:{s:"missing", note:"No arch or wallpaper line. The hand wash unit may cover the wall behind the basin."},
+  faithwood:{s:"partial", add:true, bundle:true, lines:[["Texture paints or wallpapers for the flat, 350 sq ft at 150",52500,350]], note:"One price for wallpaper and texture in all rooms, so it should cover the palm mural. The arch here is not quoted."}}},
  {id:"crockery", room:"dining", name:"Crockery unit", design:"Base with drawers, wall cabinets, fluted glass arched doors", v:{
-  dlife:{s:"full", lines:[["Base cabinet, laminate on fibreboard, 150 × 80 cm",34099,12.9],["Wall panel, 150 × 60 cm",6330,9.7],["Open storage, 150 × 60 cm",14654,9.7]], note:"Upper part is open shelving. The design has closed cabinets and glass doors."},
+  dlife:{s:"full", lines:[["Base cabinet, laminate on fibreboard, 150 × 75 cm",31968,12.1],["Wall panel, 150 × 60 cm",6330,9.7],["Open storage, 150 × 60 cm",14654,9.7]], note:"Upper part is open shelving. The design has closed cabinets and glass doors."},
   elevated:{s:"full", lines:[["Crockery unit, veneer / laminate / glass doors, 6 × 7",67200,42]]},
   william:{s:"full", lines:[["Crockery, box, 98 × 288 in",99000,66]], note:"98 × 288 inches is 196 sq ft, but 66 is billed. It may include the pooja unit. Ask."},
   greenview:{s:"full", lines:[["Crockery unit with storage, 8 × 7",71680,56]], note:"Ask if the fluted glass doors are included."},
@@ -114,7 +123,8 @@ items: [
   decor:{s:"full", lines:[["Crockery unit, 35 sq ft",50750,35]], note:"Ask if the fluted glass doors are included."},
   oriva:{s:"full", lines:[["Crockery unit, 66.5 sq ft",83125,66.5]], note:"Largest area quoted. It may cover part of the pooja unit. Ask."},
   nipun:{s:"full", lines:[["Dining base unit, 7 × 2.75",24062.5,19.25],["Dining wall unit, 7 × 2",17500,14]], note:"Read as the crockery unit. Ask if the fluted glass doors are included."},
-  classic:{s:"full", bundle:true, lines:[["Crockery and pooja, 7 × 9",107100,63]], note:"One price for the crockery and pooja units. Glass doors not mentioned."}}},
+  classic:{s:"full", bundle:true, lines:[["Crockery and pooja, 7 × 9",107100,63]], note:"One price for the crockery and pooja units. Glass doors not mentioned."},
+  faithwood:{s:"full", lines:[["Crockery unit, plywood and glass shutters",58500,30]], note:"Glass doors are included. 30 sq ft is the smallest area quoted, so check that it covers both base and wall cabinets."}}},
  {id:"pooja", room:"dining", name:"Pooja unit", design:"Tall arched unit with CNC doors, drawers and back panel", v:{
   dlife:{s:"full", lines:[["Cabinet and shutter, laminate, 90 × 210 cm",44426,20.3],["CNC design work",3789,null],["Soft-close drawers, 2",7460,null]]},
   elevated:{s:"full", lines:[["Pooja base unit, veneer, 3.5 × 2",12600,7],["Pooja wall panelling, veneer / wallpaper, 3.5 × 5",15750,17.5],["Pooja unit with doors, veneer / CNC, 4 × 7",42000,28]]},
@@ -125,7 +135,8 @@ items: [
   decor:{s:"full", lines:[["Pooja cum storage unit, 28 sq ft",43400,28]], note:"CNC doors and back panel are not described. Ask."},
   oriva:{s:"unclear", note:"No pooja line, but 66.5 sq ft of crockery is about 21 more than usual, the size of a pooja unit. No estimate is added. Ask."},
   nipun:{s:"full", lines:[["Pooja unit, 3 × 7",26250,21]], note:"CNC doors and back panel are not described. Ask."},
-  classic:{s:"bundled", note:"In the crockery unit price. CNC doors and drawers are not described."}}},
+  classic:{s:"bundled", note:"In the crockery unit price. CNC doors and drawers are not described."},
+  faithwood:{s:"full", lines:[["Puja unit as per design, lump sum",65000,null]], note:"CNC doors and back panel are not described. Ask."}}},
  /* ---------- Kitchen ---------- */
  {id:"kbase", room:"kitchen", name:"Base cabinets", design:"U-shaped run, gloss cream shutters, black profile handles", v:{
   dlife:{s:"full", lines:[["Base cabinet, PVC board and fibreboard, 642 × 82 cm",196864,56.7],["Hettich Seveso profile handles, 7.77 m",6653,null]], note:"PVC board is waterproof, which suits a sink area."},
@@ -137,7 +148,8 @@ items: [
   decor:{s:"full", lines:[["Kitchen base storage, 90 sq ft",139500,90]], note:"Most others bill 57 to 81 sq ft. It may include the tall unit. Ask."},
   oriva:{s:"full", lines:[["Kitchen platform, 78 sq ft",97500,78]], note:"Read as the base cabinets."},
   nipun:{s:"full", lines:[["Base unit, 24 ft 8 in × 2.75",94966,67.83]], note:"Handle type not stated."},
-  classic:{s:"full", lines:[["Kitchen base, acrylic, 3 × 33",158400,99]], note:"Largest base area quoted. Most others bill 57 to 81 sq ft, so check the 33 ft length. It may include the tall unit or breakfast counter. Ask."}}},
+  classic:{s:"full", lines:[["Kitchen base, acrylic, 3 × 33",158400,99]], note:"Largest base area quoted. Most others bill 57 to 81 sq ft, so check the 33 ft length. It may include the tall unit or breakfast counter. Ask."},
+  faithwood:{s:"full", bundle:true, lines:[["Kitchen base unit, box type, 16 mm BWP plywood, acrylic finish",242000,110]], note:"Largest base area quoted, about 40 sq ft more than usual. It probably includes the tall unit and breakfast counter. The title says acrylic, but the description says laminate."}}},
  {id:"kwall", room:"kitchen", name:"Wall cabinets", design:"Wood-look and fluted glass cabinets above the counter", v:{
   dlife:{s:"full", lines:[["Overhead cabinet and shutter, plywood and fibreboard, 542 × 60 cm",96050,35]]},
   elevated:{s:"full", lines:[["Lower loft, laminate / profile doors, 19 × 2",57000,38]]},
@@ -148,7 +160,8 @@ items: [
   decor:{s:"full", lines:[["Kitchen wall storage, 28 sq ft",43400,28]], note:"Glass profile doors not mentioned."},
   oriva:{s:"partial", lines:[["Kitchen store cabinet wall, 10 sq ft",12500,10]], note:"Only 10 sq ft. The others bill 28 or more."},
   nipun:{s:"full", lines:[["Wall unit, 21 ft 8 in × 2",60666,43.33]], note:"Glass profile doors not mentioned."},
-  classic:{s:"full", lines:[["Kitchen wall cabinets, acrylic, 2.6 × 31",128960,80.6]], note:"Largest area quoted. Most others bill 28 to 52 sq ft. Glass profile doors not mentioned."}}},
+  classic:{s:"full", lines:[["Kitchen wall cabinets, acrylic, 2.6 × 31",128960,80.6]], note:"Largest area quoted. Most others bill 28 to 52 sq ft. Glass profile doors not mentioned."},
+  faithwood:{s:"full", bundle:true, lines:[["Kitchen wall units, box type, and loft, frame type, 16 mm BWP plywood, laminate",126000,90]], note:"One price for wall cabinets and loft. Glass profile doors not mentioned."}}},
  {id:"kloft", room:"kitchen", name:"Loft", design:"Gloss cream loft up to the ceiling on three sides", v:{
   dlife:{s:"full", lines:[["Loft frame and shutter, plywood and fibreboard, 542 × 60 cm",51970,35]]},
   elevated:{s:"full", lines:[["Loft, laminate, 32 × 2",57600,64]]},
@@ -159,9 +172,12 @@ items: [
   decor:{s:"full", lines:[["Kitchen loft storage, 55 sq ft",79750,55]]},
   oriva:{s:"missing", note:"No loft line in the quote."},
   nipun:{s:"full", lines:[["Loft unit, 31 ft 8 in × 2",88666,63.33]]},
-  classic:{s:"full", lines:[["Kitchen loft, acrylic, 4 × 31",198400,124]], note:"Billed 4 ft high. Elevated, Infinite and Nipun bill 2 ft. At 2 ft it would be ₹99,200 less."}}},
- {id:"ktall", room:"kitchen", name:"Tall unit and pantry", design:"Pantry plus oven and microwave tower beside the fridge", v:{
-  dlife:{s:"full", lines:[["Pantry cabinet, 60 × 210 cm",47118,13.6],["Pantry loft, 60 × 60 cm",5753,3.9],["Open storage, 60 × 130 cm",16188,8.4],["Cabinet, 60 × 70 cm",15706,4.5],["Loft, 60 × 70 cm",6712,4.5]]},
+  classic:{s:"full", lines:[["Kitchen loft, acrylic, 4 × 31",198400,124]], note:"Billed 4 ft high. Elevated, Infinite and Nipun bill 2 ft. At 2 ft it would be ₹99,200 less."},
+  faithwood:{s:"bundled", note:"In the wall cabinet price."}}},
+ {id:"ktall", room:"kitchen", name:"Tall unit and pantry", design:"Pantry plus oven and microwave tower beside the fridge",
+  /* Cost of the pantry half (14 sq ft): Oriva's own price 17,500, and 14 sq ft at the tall unit rate of Infinite 18,900, Elevated and Nipun 19,600, William and Naisthika 22,400. avg is the median. */
+  add:{low:17500,avg:19600,high:22400,n:6,why:"pantry cabinet"}, v:{
+  dlife:{s:"partial", add:true, lines:[["Open storage, 60 × 130 cm",16188,8.4],["Cabinet, 60 × 70 cm",15706,4.5],["Loft, 60 × 70 cm",6712,4.5]], note:"The 31 December quote drops the tall pantry cabinet and its loft (₹52,871 before GST). Only the oven and microwave tower is left."},
   elevated:{s:"full", lines:[["Tall unit, laminate, 4 × 7",39200,28]]},
   william:{s:"full", lines:[["Kitchen box, 48 × 84 in",44800,28]]},
   greenview:{s:"bundled", note:"You confirmed the pantry cabinet and oven tower are covered. The quote names a pantry unit, but not the oven tower. Get that in writing."},
@@ -170,7 +186,8 @@ items: [
   decor:{s:"missing", note:"No tall unit or pantry line. It may be inside the 90 sq ft of base storage. Ask."},
   oriva:{s:"partial", lines:[["Kitchen pantry unit, 14 sq ft",17500,14]], note:"Pantry only, half the usual 28 sq ft. The oven and microwave tower is not listed."},
   nipun:{s:"full", lines:[["Tall unit, 4 × 7",39200,28]]},
-  classic:{s:"unclear", note:"No tall cabinet is listed, but a fitting for one is, and 99 sq ft of base cabinets is about 28 more than usual, the size of a tall unit. No estimate is added. Ask."}}},
+  classic:{s:"unclear", note:"No tall cabinet is listed, but a fitting for one is, and 99 sq ft of base cabinets is about 28 more than usual, the size of a tall unit. No estimate is added. Ask."},
+  faithwood:{s:"unclear", note:"No tall unit is listed, but 110 sq ft of base cabinets is about 40 more than usual, the size of a tall unit and breakfast counter. No estimate is added. Ask."}}},
  {id:"kacc", room:"kitchen", name:"Drawers, pull-outs and baskets", design:"About 8 drawers, wicker baskets, pantry and corner fittings", v:{
   dlife:{s:"partial", lines:[["Cutlery tray with SS basket",5552,null],["Hettich Atira drawer, 1",4181,null],["Hettich Atira plate rack, 1",8197,null]], note:"Only 3 Hettich fittings. The design shows far more drawers."},
   elevated:{s:"full", lines:[["Tandem baskets, wicker baskets, bottle pull-out, magic corners, pantry pull-out",140000,null]], note:"Lump sum. No quantity or brand for each fitting."},
@@ -181,7 +198,8 @@ items: [
   decor:{s:"partial", lines:[["Tandem boxes, 7",43000,null]], note:"Tandem boxes only. No bottle pull-out, pantry pull-out, magic corner, wicker baskets or cutlery tray."},
   oriva:{s:"missing", note:"No price or list. The quote only says accessories are “as per approved design and selection”. Ask if they are in the ₹1,250 rate."},
   nipun:{s:"full", lines:[["Hettich tandem baskets, 7 at 6,800",47600,null],["Ebco wicker baskets, 2 at 5,500",11000,null],["Tall pantry unit, 1",18000,null],["Thali trays, 2 at 800",1600,null],["Cutlery inlet, 1",1000,null]], note:"Clear quantities. No bottle pull-out or magic corner."},
-  classic:{s:"full", lines:[["Hafele tandem boxes, 11 at 12,500",137500,null],["Tall unit fitting, Olive, 1",25000,null]], note:"Most tandem boxes of any quote, at the highest price each. No bottle pull-out, magic corner or wicker baskets."}}},
+  classic:{s:"full", lines:[["Hafele tandem boxes, 11 at 12,500",137500,null],["Tall unit fitting, Olive, 1",25000,null]], note:"Most tandem boxes of any quote, at the highest price each. No bottle pull-out, magic corner or wicker baskets."},
+  faithwood:{s:"full", lines:[["Hettich Innotech drawers, 9 at 7,500",67500,null],["Hettich bottle pull-out, 200 mm, 1",7500,null],["Hettich Orga cutlery tray, 1",2500,null],["Hettich wicker baskets, 2 at 8,500",17000,null]], note:"Clear quantities, all Hettich. No pantry pull-out or magic corner."}}},
  {id:"kcounter", room:"kitchen", name:"Breakfast counter", design:"Fluted wood front with cabinets on the kitchen side", v:{
   dlife:{s:"full", lines:[["32 mm laminated panels, 240 × 55 cm",18769,14.2],["Wall panel, 90 × 75 cm",4747,7.3]], note:"Panels only, no cabinet below."},
   elevated:{s:"full", lines:[["Breakfast counter, veneer, 6 × 3",27000,18]]},
@@ -192,7 +210,8 @@ items: [
   decor:{s:"full", lines:[["Breakfast counter, 15 sq ft",23250,15]]},
   oriva:{s:"full", lines:[["Breakfast counter, 15 sq ft",18750,15]]},
   nipun:{s:"full", lines:[["Breakfast counter, box, 3 ft 8 in × 2.75",14117,10.08]], note:"Under 4 ft long. Most others quote 5 to 6 ft."},
-  classic:{s:"missing", note:"No breakfast counter line. It may be inside the 33 ft of base cabinets. Ask."}}},
+  classic:{s:"missing", note:"No breakfast counter line. It may be inside the 33 ft of base cabinets. Ask."},
+  faithwood:{s:"unclear", note:"Not listed. It may be inside the 110 sq ft of base cabinets, so no estimate is added. Ask."}}},
  {id:"karch", room:"kitchen", name:"Kitchen entrance arch", design:"Dark trim around the curved opening", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Kitchen entrance arch, PVC beading",5000,null]]},
@@ -203,11 +222,12 @@ items: [
   decor:{s:"full", lines:[["Arch, 21 sq ft",22050,21]], note:"The quote does not say which arch. Matched to the kitchen because others bill 20 to 24 sq ft there and 29 for the wash area."},
   oriva:{s:"missing", note:"Only one arch is quoted, and it is counted under the wash area."},
   nipun:{s:"full", lines:[["Breakfast counter arch panelling, 17 ft 8 in × 1",15016.67,17.67]], note:"Read as the kitchen entrance arch. Confirm it is not the front of the breakfast counter."},
-  classic:{s:"missing"}}},
+  classic:{s:"missing"},
+  faithwood:{s:"full", bundle:true, lines:[["Sofa wall and kitchen arch panelling, laminate",27300,42]], note:"One price for the arch and the sofa wall, which the other vendors’ totals here leave out."}}},
  /* ---------- Master ---------- */
  {id:"mward", room:"master", name:"Wardrobe, loft and display shelves", design:"Three sliding lacquered glass doors, drawers below, lit open shelves",
-  /* Extra cost of sliding glass over plain doors. Low: Decor Space (94,050 less its 500 per sq ft lower cabinet rate). Then Elevated 45,000 (600 per sq ft over its guest wardrobe), Infinite 87,500, Greenview 95,040. avg is the median. */
-  add:{low:40050,avg:66250,high:95040,why:"sliding glass doors"}, v:{
+  /* Extra cost of sliding glass over plain doors. Low: Decor Space (94,050 less its 500 per sq ft lower cabinet rate). Then Elevated 45,000 (600 per sq ft over its guest wardrobe), Infinite 87,500, Greenview 95,040. From 31 Dec: Nipun 16,200 (150 per sq ft over its earlier price) and Faithwood 66,200 (2,66,000 less 108 sq ft at its hinged rate of 1,850). avg is the median. */
+  add:{low:16200,avg:55600,high:95040,n:6,why:"sliding glass doors"}, v:{
   dlife:{s:"partial", add:true, lines:[["Hinged wardrobe, laminate on fibreboard, 360 × 210 cm",214823,81.4],["Loft, 360 × 60 cm",32963,23.3],["Soft-close drawers, 2",7460,null],["Hardwood handles, 6",2859,null]], note:"Hinged laminate doors. The design has sliding glass doors."},
   elevated:{s:"full", lines:[["Wardrobe with sliding doors, veneer / lacquered glass, 10 × 8",165000,75],["Bottom drawers, veneer, 10 × 2",27000,15],["Open box, veneer, 2 × 9",16200,13.5]], note:"Sliding glass doors, as in your design."},
   william:{s:"partial", add:true, lines:[["Openable wardrobe, 16 mm ply, 134 × 106 in",159000,106]], note:"Openable doors. Sliding and glass shutters cost extra. 134 × 106 inches is 98.6 sq ft, but 106 is billed."},
@@ -216,8 +236,9 @@ items: [
   infinite:{s:"full", lines:[["Wardrobe, 12 × 9",145800,108],["Glass wardrobe doors, 10 × 7 (70 sq ft)",87500,0],["Bottom drawers, 4 × 1",16000,0]], note:"Glass doors are priced, but the quote does not say they slide. Rate includes doors and drawers."},
   decor:{s:"full", lines:[["MBR wardrobe, 108 sq ft at 950",102600,108],["Aristo glass sliding doors, C profile, 99 sq ft at 950",94050,0]], note:"Sliding glass doors, as in your design. Rate includes the doors. Drawers beyond 2 per 3 ft of wardrobe cost ₹2,500 to ₹3,000 each."},
   oriva:{s:"full", lines:[["Master bedroom wardrobe, 114 sq ft",142500,114]], note:"Same ₹1,250 rate as plain cabinets. The quote says glass shutters come where the design shows them, with the finish to be confirmed. Get sliding lacquered glass in writing."},
-  nipun:{s:"partial", add:true, lines:[["Wardrobe, 12 × 9",140400,108]], note:"Doors are not described. The design has sliding glass doors, so ask what this price covers."},
-  classic:{s:"full", lines:[["Modular wardrobe, Century ply, Aristo, 9.6 × 12",178560,115.2]], note:"Aristo makes sliding door systems, but the quote does not say sliding or glass. Their terms also charge Aristo and glass as extras."}}},
+  nipun:{s:"full", lines:[["Wardrobe, 12 × 9, at 1,450",156600,108],["Hettich drawer channels and sliding tracks in place of Ebco, lump sum",20000,null]], note:"Now Aristo sliding glass doors, for ₹150 per sq ft more than before. The ₹20,000 for Hettich may also cover drawers in other rooms. Glass type not stated."},
+  classic:{s:"full", lines:[["Modular wardrobe, Century ply, Aristo, 9.6 × 12",178560,115.2]], note:"Aristo makes sliding door systems, but the quote does not say sliding or glass. Their terms also charge Aristo and glass as extras."},
+  faithwood:{s:"full", lines:[["Wardrobe box without doors, laminate, 16 mm plywood",162000,108],["Aristo sliding doors as per selection, 80 sq ft at 1,300",104000,0]], note:"Sliding doors, as in your design. Rate includes the doors. Lacquered glass is not named, so get it in writing. Highest master wardrobe price."}}},
  {id:"mdress", room:"master", name:"Dressing mirror and passage storage", design:"Tall lit mirror, plus cabinet in the passage by the toilet", v:{
   dlife:{s:"partial", lines:[["Frameless mirror, 50 × 120 cm",9932,6.5]], note:"Mirror only. No passage cabinet."},
   elevated:{s:"full", lines:[["Dressing unit, profile mirror",10000,null],["Dressing area storage, veneer, 3 × 7",31500,21]]},
@@ -228,7 +249,8 @@ items: [
   decor:{s:"partial", lines:[["Mirror unit, 18 sq ft",26100,18]], note:"Read as the master dressing mirror from its place in the quote. No passage cabinet is listed."},
   oriva:{s:"full", lines:[["Master bedroom wardrobe behind door, 21 sq ft",26250,21]], note:"Read as the passage cabinet. Mirrors are included where the design shows them, but not listed."},
   nipun:{s:"full", lines:[["Dressing unit, 2.5 × 7",13125,17.5],["Second wardrobe, 3.5 × 7",31850,24.5]], note:"The second wardrobe is read as the passage cabinet from its size. Mirror and lights not mentioned."},
-  classic:{s:"full", lines:[["Door back showcase, 8 × 4",38400,32]], note:"Read as the passage cabinet. The lit mirror is in the TV unit price."}}},
+  classic:{s:"full", lines:[["Door back showcase, 8 × 4",38400,32]], note:"Read as the passage cabinet. The lit mirror is in the TV unit price."},
+  faithwood:{s:"full", lines:[["Walk-in storage, box type, laminate",30600,18]], note:"Read as the passage cabinet. The mirror is in the TV unit price."}}},
  {id:"mtv", room:"master", name:"TV unit and wall panelling", design:"Floating console, wood frame and wallpaper", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["TV unit, veneer / profile door, 6 × 2",21600,12],["TV wall panelling, veneer / wallpaper, 10 × 8",24000,80]]},
@@ -239,9 +261,10 @@ items: [
   decor:{s:"full", lines:[["MBR TV unit, lump sum",20000,null],["MBR TV unit panelling, 10 sq ft",10500,10]], note:"Only 10 sq ft of panelling, against 80 from Elevated and Naisthika. Wallpaper not mentioned."},
   oriva:{s:"missing", note:"No master TV unit in the quote."},
   nipun:{s:"partial", lines:[["TV unit, box, 9 × 1",11250,9],["Wallpaper, lump sum",5000,null]], note:"Console only, with no wood frame. The wallpaper is listed in this room but labelled “living area sofa back wall”. Ask where it goes."},
-  classic:{s:"full", bundle:true, lines:[["TV unit and LED mirror with touch control, 8 × 9",64800,72]], note:"One price for the TV unit and the dressing mirror. Wallpaper not mentioned."}}},
+  classic:{s:"full", bundle:true, lines:[["TV unit and LED mirror with touch control, 8 × 9",64800,72]], note:"One price for the TV unit and the dressing mirror. Wallpaper not mentioned."},
+  faithwood:{s:"full", bundle:true, lines:[["TV unit panelling and mirror, lump sum",25000,null]], note:"One price for the TV panelling and mirror. The floating console is not named. Ask."}}},
  {id:"mbed", room:"master", name:"King bed", design:"Wood bed with storage; mattress separate", v:{
-  dlife:{s:"missing", note:"Removed in the revised quote. It was ₹64,603 before GST in the 13 December quote."},
+  dlife:{s:"partial", lines:[["King bed with headboard, laminate on fibreboard, without bottom drawer, 206 × 188 cm",58623,null]], note:"Added back in the 31 December quote. No storage, while your design has it."},
   elevated:{s:"full", lines:[["Bed, veneer, 6 × 6.6",63360,39.6]]},
   william:{s:"full", lines:[["Bed, lump sum",60000,null]], note:"No size, storage type or headboard mentioned."},
   greenview:{s:"full", lines:[["King bed with storage, hydraulic lift, 6.5 × 7",49140,45.5]]},
@@ -250,7 +273,8 @@ items: [
   decor:{s:"full", lines:[["Bed with hydraulic lift and storage, 1 of 2 at 65,000",65000,null]], note:"Both beds are the same price and no size is given. Headboard not mentioned."},
   oriva:{s:"full", lines:[["Master bedroom bed, 39 sq ft",48750,39]], note:"Storage type not stated."},
   nipun:{s:"full", lines:[["Bed with storage, 6 × 6.5",48750,39]], note:"Storage type not stated."},
-  classic:{s:"full", lines:[["Hydraulic bed, laminate, 6.6 × 7",55440,46.2]]}}},
+  classic:{s:"full", lines:[["Hydraulic bed, laminate, 6.6 × 7",55440,46.2]]},
+  faithwood:{s:"full", bundle:true, lines:[["King bed as per design, side storage, panelling and cushion work, laminate, lump sum",85000,null]], note:"One price for the bed, side units, wall panelling and cushioned headboard. Bed storage type not stated."}}},
  {id:"mbedwall", room:"master", name:"Bed wall panelling", design:"Wood panelling with cushioned headboard", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Bed wall panelling, veneer / headboard, 12 × 3",28800,36]]},
@@ -261,7 +285,8 @@ items: [
   decor:{s:"missing", note:"Bed back panelling is quoted only for the guest bedroom."},
   oriva:{s:"full", lines:[["Master bedroom bed panel, 95 sq ft",118750,95]], note:"Covers the full wall. Most others bill 27 to 42 sq ft, and your design has panelling only on the lower part. At 42 sq ft it would be about ₹66,000 less."},
   nipun:{s:"full", lines:[["Bed back wall panel, 7.5 × 2",11250,15],["Headboard, frame, 6 × 2",15600,12]], note:"Ask if the headboard has a cushion. If a separate vendor makes it, this ₹15,600 may not be needed."},
-  classic:{s:"full", lines:[["Bed background, panel and headboard cushion, 5 × 13.5",60750,67.5]], note:"Cushioned headboard is included. 67.5 sq ft is more than the 27 to 42 most others bill."}}},
+  classic:{s:"full", lines:[["Bed background, panel and headboard cushion, 5 × 13.5",60750,67.5]], note:"Cushioned headboard is included. 67.5 sq ft is more than the 27 to 42 most others bill."},
+  faithwood:{s:"bundled", note:"In the bed price, with the cushioned headboard."}}},
  {id:"mside", room:"master", name:"Bedside drawers", design:"Drawer units on both sides of the bed", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Bedside drawers, veneer / laminate, 6 × 2",21600,12]]},
@@ -272,7 +297,8 @@ items: [
   decor:{s:"missing"},
   oriva:{s:"full", lines:[["Master bedroom side tables, 2, 12 sq ft",15000,12]]},
   nipun:{s:"full", lines:[["Side tables, 7.5 × 2",18750,15]]},
-  classic:{s:"missing", note:"Side tables are listed only for the guest bedroom."}}},
+  classic:{s:"missing", note:"Side tables are listed only for the guest bedroom."},
+  faithwood:{s:"bundled", note:"In the bed price."}}},
  /* ---------- Guest ---------- */
  {id:"gward", room:"guest", name:"Wardrobe and loft", design:"Four doors with woven fabric look, drawers below", v:{
   dlife:{s:"full", lines:[["Hinged wardrobe, laminate on fibreboard, 180 × 210 cm",107412,40.7],["Loft, 180 × 60 cm",16482,11.6],["Soft-close drawers, 2",7460,null],["Hardwood handles, 3",1430,null]]},
@@ -284,9 +310,10 @@ items: [
   decor:{s:"full", lines:[["GBR wardrobe, 72 sq ft",104400,72]], note:"Loft not mentioned separately."},
   oriva:{s:"full", lines:[["Guest bedroom wardrobe, 95 sq ft",118750,95]], note:"Largest area quoted. Others bill 52 to 88 sq ft."},
   nipun:{s:"full", lines:[["Wardrobe, 8 × 9",90000,72]], note:"Loft not mentioned separately."},
-  classic:{s:"full", lines:[["Modular wardrobe, 9.6 × 8",99840,76.8]], note:"Loft not mentioned separately."}}},
+  classic:{s:"full", lines:[["Modular wardrobe, 9.6 × 8",99840,76.8]], note:"Loft not mentioned separately."},
+  faithwood:{s:"full", lines:[["Hinged wardrobe, box type, laminate, 16 mm plywood",138750,75]], note:"Loft not mentioned separately."}}},
  {id:"gbed", room:"guest", name:"Queen bed", design:"Wood bed with cushioned headboard; mattress separate", v:{
-  dlife:{s:"missing", note:"Removed in the revised quote. It was ₹52,648 before GST in the 13 December quote."},
+  dlife:{s:"full", lines:[["Queen bed with headboard, laminate on fibreboard, without bottom drawer, 206 × 158 cm",50919,null]], note:"Added back in the 31 December quote. No storage. Cushion on the headboard not mentioned."},
   elevated:{s:"full", lines:[["Bed, veneer, 5 × 6.6",52800,33]]},
   william:{s:"full", lines:[["Bed, lump sum",60000,null]], note:"Listed under CBR in their quote."},
   greenview:{s:"full", lines:[["King bed with storage, hydraulic lift, 6.5 × 7",49140,45.5]], note:"King size. Most others quote queen."},
@@ -295,7 +322,8 @@ items: [
   decor:{s:"full", lines:[["Bed with hydraulic lift and storage, 1 of 2 at 65,000",65000,null]], note:"Both beds are the same price and no size is given. Headboard not mentioned."},
   oriva:{s:"full", lines:[["Guest bedroom bed, 39 sq ft",48750,39]], note:"Same size as the master bed. Most others quote queen."},
   nipun:{s:"full", lines:[["Bed with storage, 5 × 6",37500,30],["Headboard, frame, 5 × 2",13000,10]], note:"6 ft long, while the master bed is 6.5 ft. Ask if the headboard has a cushion."},
-  classic:{s:"full", lines:[["Hydraulic bed, laminate, 6.6 × 7",55440,46.2]], note:"Same size as the master bed. Most others quote queen."}}},
+  classic:{s:"full", lines:[["Hydraulic bed, laminate, 6.6 × 7",55440,46.2]], note:"Same size as the master bed. Most others quote queen."},
+  faithwood:{s:"full", bundle:true, lines:[["Queen bed as per design, side storage, panelling and cushion work, laminate, lump sum",75000,null]], note:"One price for the bed, side units, wall panelling and cushioned headboard."}}},
  {id:"gbedwall", room:"guest", name:"Bed wall panelling, mural and mirror", design:"Blossom mural, wood strip and tall mirror", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Bed wall panelling, veneer / wallpaper / headboard / mirror, 8 × 7",39200,56]]},
@@ -306,7 +334,8 @@ items: [
   decor:{s:"partial", lines:[["GBR bed back panelling, lump sum",15000,null]], note:"No size. The blossom mural, mirror and cushioned headboard are not mentioned."},
   oriva:{s:"missing", note:"No panelling, mural or mirror for the guest room."},
   nipun:{s:"partial", lines:[["Wall decor, bed back wall, lump sum",12000,null]], note:"Does not say if this is the blossom mural. The wood strip and tall mirror are not mentioned."},
-  classic:{s:"partial", bundle:true, lines:[["Bed background, side table and back panel, 8 × 8.6",48160,68.8]], note:"One price for the panel and side table. The blossom mural and tall mirror are not mentioned."}}},
+  classic:{s:"partial", bundle:true, lines:[["Bed background, side table and back panel, 8 × 8.6",48160,68.8]], note:"One price for the panel and side table. The blossom mural and tall mirror are not mentioned."},
+  faithwood:{s:"bundled", note:"Panelling is in the bed price. The mural and mirror should be in the wallpaper and mirror prices for the flat. Ask."}}},
  {id:"gside", room:"guest", name:"Bedside drawers", design:"Drawer units on both sides of the bed", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Bedside drawers, veneer / laminate, 6 × 2",19200,12]]},
@@ -317,7 +346,8 @@ items: [
   decor:{s:"missing"},
   oriva:{s:"missing"},
   nipun:{s:"full", lines:[["Side tables, 5.25 × 2",13125,10.5]]},
-  classic:{s:"bundled", note:"In the bed wall price. The quote says “side table”, so check that both sides are covered."}}},
+  classic:{s:"bundled", note:"In the bed wall price. The quote says “side table”, so check that both sides are covered."},
+  faithwood:{s:"bundled", note:"In the bed price."}}},
  {id:"gtv", room:"guest", name:"Study or TV ledge", design:"Floating ledge with one drawer", v:{
   dlife:{s:"full", lines:[["32 mm panel, 90 × 55 cm",7038,5.3],["Ebco folding fitting",2769,null],["Open storage, 90 × 60 cm",8793,5.8]], note:"A folding study table, different from the design."},
   elevated:{s:"full", lines:[["Study / TV unit, veneer, 5 × 2",8000,10]]},
@@ -328,7 +358,8 @@ items: [
   decor:{s:"full", lines:[["Study unit, 8 sq ft",11600,8]], note:"Listed after the guest bedroom, so read as its study ledge."},
   oriva:{s:"full", lines:[["Guest bedroom bookshelf, 19 sq ft",23750,19]], note:"Your design has a small floating ledge here, not a bookshelf. Ask what this is."},
   nipun:{s:"full", lines:[["Study unit, frame, 5 × 1",4500,5]], note:"A plain ledge. The design has a drawer."},
-  classic:{s:"full", lines:[["TV unit base, 1.6 × 4",8320,6.4]]}}},
+  classic:{s:"full", lines:[["TV unit base, 1.6 × 4",8320,6.4]]},
+  faithwood:{s:"full", lines:[["TV or study table, laminate, lump sum",8500,null]]}}},
  /* ---------- Office ---------- */
  {id:"oward", room:"office", name:"Wardrobe and bed-wall storage", design:"L-shaped gloss storage around the fold-down bed", v:{
   dlife:{s:"missing"},
@@ -340,7 +371,8 @@ items: [
   decor:{s:"full", bundle:true, lines:[["Home office study cum wardrobe, 60 sq ft",87000,60]], note:"One price for the storage and the work desk."},
   oriva:{s:"full", lines:[["Office room wardrobe, 95 sq ft",118750,95]], note:"If this includes the storage around the fold-down bed, check that the bed area is not billed twice."},
   nipun:{s:"full", bundle:true, lines:[["Wardrobe with Murphy bed, 11 × 9",123750,99]], note:"One price for the storage and the Murphy bed."},
-  classic:{s:"full", lines:[["Modular wardrobe, 9.6 × 15",223200,144]], note:"Listed under CBR. Largest area quoted; others bill 39 to 105 sq ft. Check the 15 ft width, and that the bed area is not billed as wardrobe."}}},
+  classic:{s:"full", lines:[["Modular wardrobe, 9.6 × 15",223200,144]], note:"Listed under CBR. Largest area quoted; others bill 39 to 105 sq ft. Check the 15 ft width, and that the bed area is not billed as wardrobe."},
+  faithwood:{s:"full", lines:[["L-shaped hinged wardrobe, box type, laminate, 16 mm plywood",166500,90]], note:"Check that the area behind the fold-down bed is not billed as wardrobe."}}},
  {id:"obed", room:"office", name:"Murphy (fold-down) bed", design:"Queen bed that folds into the storage wall", v:{
   dlife:{s:"missing"},
   elevated:{s:"full", lines:[["Murphy bed, veneer, 5 × 6.5",45500,32.5]], note:"Ask for the brand and warranty of the lift mechanism."},
@@ -351,7 +383,8 @@ items: [
   decor:{s:"full", lines:[["Murphy bed",68000,null]], note:"Ask for the brand and warranty of the lift mechanism."},
   oriva:{s:"full", lines:[["Office room foldable bed, 39 sq ft",48750,39]], note:"Ask for the brand and warranty of the lift mechanism, and if it is in this price."},
   nipun:{s:"bundled", lines:[["Headboard, frame, 5 × 2",13000,10]], note:"The bed is in the wardrobe price. This is only the headboard. Ask for the brand and warranty of the lift mechanism."},
-  classic:{s:"unclear", lines:[["Bed hardware, lump sum",20000,null]], note:"Hardware only. Their 144 sq ft wardrobe is big enough to include the bed, so no estimate is added. Ask."}}},
+  classic:{s:"unclear", lines:[["Bed hardware, lump sum",20000,null]], note:"Hardware only. Their 144 sq ft wardrobe is big enough to include the bed, so no estimate is added. Ask."},
+  faithwood:{s:"unclear", lines:[["Murphy bed accessory as per selection, lump sum",35000,null]], note:"Reads as the mechanism only. Their 90 sq ft wardrobe may include the bed, so no estimate is added. Ask."}}},
  {id:"odesk", room:"office", name:"Work desk", design:"Two-person desk with three-drawer unit", v:{
   dlife:{s:"full", lines:[["32 mm panels, 405 × 55 cm",31673,24],["Drawer cabinet, 180 × 17 cm",8695,3.3],["Soft-close drawers, 4",14920,null]]},
   elevated:{s:"full", lines:[["Working unit, veneer, 8 × 2.5",32000,20]]},
@@ -362,7 +395,8 @@ items: [
   decor:{s:"bundled", note:"In the wardrobe price."},
   oriva:{s:"full", lines:[["Office room study table, 18 sq ft",22500,18]]},
   nipun:{s:"full", lines:[["Study unit, frame, 7 × 3",18900,21]], note:"Priced as a frame, not a box. Check that the three-drawer unit is included."},
-  classic:{s:"full", lines:[["Workstation, 3 × 7",27300,21]]}}},
+  classic:{s:"full", lines:[["Workstation, 3 × 7",27300,21]]},
+  faithwood:{s:"full", lines:[["Work station table, laminate",34800,24]], note:"Check that the three-drawer unit is included."}}},
  {id:"oshelf", room:"office", name:"Floating shelves", design:"Two lit shelves above the desk", v:{
   dlife:{s:"missing"},
   elevated:{s:"missing", note:"Not listed. May be part of the working unit. Ask."},
@@ -373,7 +407,8 @@ items: [
   decor:{s:"missing"},
   oriva:{s:"full", bundle:true, lines:[["Office room wall panel, 60 sq ft",75000,60]], note:"Read as the wall behind the desk. Your design has only wallpaper and two shelves there. Ask if this panel is needed and if it includes the shelves."},
   nipun:{s:"missing"},
-  classic:{s:"missing"}}},
+  classic:{s:"missing"},
+  faithwood:{s:"missing"}}},
  /* ---------- Services ---------- */
  {id:"ceiling", room:"services", name:"False ceiling", design:"Curved cove ceiling in hall; plain in bedrooms", v:{
   dlife:{s:"full", lines:[["Plain false ceiling, Saint-Gobain, 972 sq ft",132138,972]], note:"Plain ceiling only. The hall design has curved coves."},
@@ -385,7 +420,8 @@ items: [
   decor:{s:"full", lines:[["False ceiling, 1,300 sq ft at 70",91000,1300],["Ceiling putty work, 1,300 sq ft at 25",32500,0]], note:"Rate includes putty. No gypsum brand. Ask if the curved coves are covered."},
   oriva:{s:"full", lines:[["False ceiling, 1,600 sq ft, lump sum",120000,1600]], note:"Largest area quoted. No brand. Ask if the curved coves are covered."},
   nipun:{s:"full", lines:[["Plain false ceiling, Saint-Gobain boards, Ultra channels, 1,120 sq ft at 65",72800,1120]], note:"Plain ceiling only. The hall design has curved coves. Smaller area than most others, so check that every room is covered."},
-  classic:{s:"full", lines:[["False ceiling, Saint-Gobain gypsum, Ultra channels, lump sum",145000,null]], note:"Says “plane/design”, with no area. Ask if the curved coves are covered."}}},
+  classic:{s:"full", lines:[["False ceiling, Saint-Gobain gypsum, Ultra channels, lump sum",145000,null]], note:"Says “plane/design”, with no area. Ask if the curved coves are covered."},
+  faithwood:{s:"full", lines:[["Gypsum false ceiling, 12 mm Saint-Gobain board, 1,650 sq ft at 70",115500,1650]], note:"Largest area quoted. Ask if the curved coves are covered. Putty and paint are under Painting."}}},
  {id:"wiring", room:"services", name:"Electrical wiring and points", design:"Points for lights, wardrobes, TV and kitchen", v:{
   dlife:{s:"missing", note:"Lights are quoted “without point”, so wiring is extra."},
   elevated:{s:"full", lines:[["Electrical work, wiring and labour",70000,null]]},
@@ -396,18 +432,20 @@ items: [
   decor:{s:"full", lines:[["Electrical cabling, lump sum",25000,null],["Electrical work, lump sum",35000,null]], note:"Finolex wire and fan rods. Only 5 chipping points are mentioned. Ask about kitchen and TV points."},
   oriva:{s:"full", lines:[["Electrical works, lump sum",125000,null]], note:"High for wiring alone. It may include the lights, but the quote does not say."},
   nipun:{s:"full", bundle:true, lines:[["Finolex wiring, Sudhakar pipes, Philips round lights and profile lights, lump sum",89000,null]], note:"One price for wiring and lights. Number of points not stated."},
-  classic:{s:"full", bundle:true, lines:[["Finolex wiring, lights, profile lights, boards and switches, lump sum",250000,null]], note:"One price for wiring and lights, about twice Naisthika’s for similar work. No quantities. Ask for a list."}}},
+  classic:{s:"full", bundle:true, lines:[["Finolex wiring, lights, profile lights, boards and switches, lump sum",250000,null]], note:"One price for wiring and lights, about twice Naisthika’s for similar work. No quantities. Ask for a list."},
+  faithwood:{s:"partial", lines:[["False ceiling wiring, Finolex or Polycab, 70 points at 1,350",94500,null]], note:"Ceiling wiring only. Wardrobe, kitchen and TV points are not mentioned. No estimate is added, because this already costs more than most full wiring prices."}}},
  {id:"lights", room:"services", name:"Lights", design:"Recessed spots, cove strips and profile lights", v:{
   dlife:{s:"partial", lines:[["12 W LED concealed lights, 40",66201,null]], note:"40 recessed lights. No cove strips or profile lights."},
   elevated:{s:"full", lines:[["COB, profile and spot lights",100000,null]], note:"No quantity or brand."},
   william:{s:"full", lines:[["COB, profile and spot lights",60000,null]], note:"No quantity or brand."},
-  greenview:{s:"full", lines:[["Havells LED lights, fans, exhaust fans and profile lights",50000,null]], note:"Includes fans, which the others leave out. No quantity."},
+  greenview:{s:"full", lines:[["Havells LED lights, fans, exhaust fans and profile lights",50000,null]], note:"Includes fans, which are left out of the other totals. No quantity."},
   naisthika:{s:"bundled", note:"In the wiring price. No quantity or brand."},
   infinite:{s:"full", lines:[["10 W ceiling lights and 2 W spotlights",45000,null],["False ceiling profile lighting",65000,null]], note:"No quantity. Profile and rope lights are unbranded."},
   decor:{s:"full", lines:[["Lights, 42 at 850",35700,null],["Profile lights, 40 at 650",26000,null]], note:"Clear quantities, no brand. Spot and designer lights are added to the bill after completion."},
   oriva:{s:"unclear", note:"No lights line. They may be in the ₹1,25,000 electrical price. Ask, because no estimate is added here."},
   nipun:{s:"bundled", note:"In the wiring price. Philips round lights, and profile lights with 2 years’ warranty. No quantity."},
-  classic:{s:"bundled", note:"In the wiring price. The quote says “ASE lights”. No quantity."}}},
+  classic:{s:"bundled", note:"In the wiring price. The quote says “ASE lights”. No quantity."},
+  faithwood:{s:"full", lines:[["Wipro 18 W COB lights, 20 at 1,250",25000,null],["Wipro 15 W panel lights, 25 at 650",16250,null],["Wipro 3 W spot lights, 20 at 350",7000,null],["Cabinet lighting and profiles, lump sum",25000,null],["Ceiling profile lights, 40 m at 750",30000,null]], note:"The clearest list of lights, with brand, wattage and quantity. Profile light brand not stated."}}},
  {id:"glass", room:"services", name:"Glass and mirrors", design:"Fluted and lacquered glass doors, and mirrors", v:{
   dlife:{s:"bundled", note:"Priced inside each item."},
   elevated:{s:"bundled", note:"Priced inside each item."},
@@ -418,7 +456,8 @@ items: [
   decor:{s:"full", bundle:true, lines:[["Glass work, lump sum",40000,null]], note:"Does not say what it covers. The wardrobe glass doors are already priced separately, so ask for a list."},
   oriva:{s:"bundled", note:"Included where the design shows it. Exact finish still to be confirmed."},
   nipun:{s:"unclear", note:"No glass price. The payment terms mention glass being fixed at the end, so ask what is included."},
-  classic:{s:"unclear", note:"No glass price. Their terms list glass as a finish charged by requirement."}}},
+  classic:{s:"unclear", note:"No glass price. Their terms list glass as a finish charged by requirement."},
+  faithwood:{s:"full", bundle:true, lines:[["Mirrors in washrooms and bedrooms, lump sum",25000,null]], note:"Mirrors only, including the washrooms. Glass doors are priced inside each item."}}},
  {id:"paint", room:"services", name:"Painting", design:"Walls and ceilings of the full flat", v:{
   dlife:{s:"partial", lines:[["Putty, primer and Asian premium emulsion, 972 sq ft",34826,972]], note:"972 sq ft matches the ceiling area only. Walls look excluded."},
   elevated:{s:"full", lines:[["Painting for entire flat",80000,null]], note:"No brand or number of coats."},
@@ -428,8 +467,9 @@ items: [
   infinite:{s:"missing", note:"No painting line. Only the false ceiling putty is priced."},
   decor:{s:"full", lines:[["Painting work, lump sum",55000,null]], note:"Added in the revised quote. No paint brand, area or number of coats; the notes mention only Asian Paints primer."},
   oriva:{s:"full", lines:[["Painting, Royal, lump sum",75000,null]], note:"Probably Asian Paints Royale, but the brand is not written. No area or number of coats."},
-  nipun:{s:"full", lines:[["Birla putty touch-up, primer and 2 coats of paint, lump sum",35000,null]], note:"Lowest full painting price. No paint brand or area."},
-  classic:{s:"full", lines:[["Total flat painting, plain, lump sum",89000,null]], note:"No brand, area or number of coats."}}},
+  nipun:{s:"full", lines:[["Birla putty touch-up, primer and 2 coats of paint, lump sum",35000,null],["2 coats of Apcolite paint, lump sum",29000,null]], note:"Two painting lines, and both include 2 coats of paint. Ask if you are paying twice."},
+  classic:{s:"full", lines:[["Total flat painting, plain, lump sum",89000,null]], note:"No brand, area or number of coats."},
+  faithwood:{s:"full", lines:[["Ceiling: 2 coats putty, primer and 2 coats Asian Paints, 1,650 sq ft at 30",49500,1650],["Walls: putty touch-up, primer and 2 coats Asian Paints, 2,800 sq ft at 24",67200,2800]], note:"The only quote with area, rate and coats for both walls and ceiling. Product name not stated."}}},
  {id:"transport", room:"services", name:"Transport and lifting", design:"Bringing material to the 9th floor", v:{
   dlife:{s:"included", note:"Delivery included. Union unloading charges are extra."},
   elevated:{s:"full", lines:[["Material lifting",15000,null]]},
@@ -440,7 +480,8 @@ items: [
   decor:{s:"missing", note:"Not mentioned anywhere in the quote."},
   oriva:{s:"included", note:"Transport is included. Lifting to the 9th floor is not mentioned."},
   nipun:{s:"missing", note:"Not mentioned. You must provide lift access and parking."},
-  classic:{s:"missing", note:"Not mentioned anywhere in the quote."}}},
+  classic:{s:"missing", note:"Not mentioned anywhere in the quote."},
+  faithwood:{s:"missing", note:"Moving material into the flat is charged at actual cost."}}},
  {id:"floorprot", room:"services", name:"Floor protection", design:"Covering your floor tiles during work", v:{
   dlife:{s:"included", note:"Covering sheets mentioned in Note 10."},
   elevated:{s:"full", lines:[["Floor protector sheets",15000,null]]},
@@ -451,7 +492,8 @@ items: [
   decor:{s:"full", lines:[["Floor protection mat",13000,null]]},
   oriva:{s:"missing"},
   nipun:{s:"missing"},
-  classic:{s:"missing"}}},
+  classic:{s:"missing"},
+  faithwood:{s:"full", lines:[["3 mm foam floor protection sheet, lump sum",15000,null]]}}},
  {id:"clean", room:"services", name:"Final cleaning", design:"Deep clean before you move in", v:{
   dlife:{s:"included", note:"General cleaning only. They advise a separate deep clean."},
   elevated:{s:"full", lines:[["Deep cleaning",15000,null]]},
@@ -462,13 +504,12 @@ items: [
   decor:{s:"missing", note:"Deep cleaning is charged at actual cost (“bill to bill”)."},
   oriva:{s:"full", lines:[["Deep cleaning, lump sum",15000,null]]},
   nipun:{s:"included", note:"Deep cleaning is included. Debris is packed, but taking it away is not their job."},
-  classic:{s:"missing", note:"Not mentioned anywhere in the quote."}}}
+  classic:{s:"missing", note:"Not mentioned anywhere in the quote."},
+  faithwood:{s:"full", lines:[["General and deep cleaning, with debris removal, lump sum",15000,null]]}}}
 ],
 
 /* Quoted, but not part of the woodwork-and-finishing scope being compared. */
 extras: [
- {v:"dlife", text:"Curtains with lining, 2 rooms", amt:50204},
- {v:"dlife", text:"Curtain pelmets, 2", amt:3622},
  {v:"dlife", text:"Balcony storage cabinets, 2", amt:16924},
  {v:"greenview", text:"Balcony PVC ceiling", amt:25200},
  {v:"greenview", text:"Kitchen wash utility cabinet", amt:8640},
@@ -480,22 +521,29 @@ extras: [
  {v:"oriva", text:"Balcony PVC ceiling", amt:28800}, /* quote only says PVC ceiling */
  {v:"nipun", text:"Sofa back panel", amt:27000},
  {v:"nipun", text:"Photo frame wall decor behind the sofa", amt:8000},
+ {v:"nipun", text:"PVC ceiling, 300 sq ft", amt:45000}, /* no location given; probably the balcony */
+ {v:"nipun", text:"Mesh door for the utility", amt:15000},
  {v:"nipun", text:"Kitchen sink", amt:9500},
  {v:"nipun", text:"Wash basin", amt:4000},
  {v:"classic", text:"Sofa background", amt:52800},
  {v:"classic", text:"Hanging swing in the hall", amt:60000},
+ {v:"faithwood", text:"Full height curtains, 200 sq ft", amt:110000},
+ {v:"faithwood", text:"Roman blinds, 75 sq ft", amt:26250},
+ {v:"faithwood", text:"6 ceiling fans and 3 exhaust fans", amt:39600},
+ {v:"faithwood", text:"Kitchen sink and tap", amt:15000},
  /* stone and tiles: the owner will choose and pay for these separately (decided 30 Dec 2026) */
- {v:"dlife", text:"Granite counters for kitchen and wash basin", amt:34612},
  {v:"greenview", text:"Tiles, quartz and granite", amt:70000},
  {v:"oriva", text:"Tiles and granite", amt:93000},
  {v:"nipun", text:"Granite and tiles with laying", amt:55000},
- {v:"classic", text:"Kitchen countertop and wall stone", amt:130000}
+ {v:"classic", text:"Kitchen countertop and wall stone", amt:130000},
+ {v:"faithwood", text:"Quartz and tiles", amt:140500}
 ],
 
-/* Saved entries that are not this vendor's price. The 5,000 is the mattress vendor's charge for headboard cushioning, as the owner confirmed. */
-ignore: {"gbedwall|greenview":5000},
+/* Saved entries that are not this vendor's price. The 5,000 is the mattress vendor's charge for headboard cushioning, as the owner confirmed.
+   The 1,40,400 is Nipun's old wardrobe price, replaced by the 31 December quote. */
+ignore: {"gbedwall|greenview":5000, "mward|nipun":140400},
 
-unquoted: ["Headboard cushioning, about ₹5,000, usually done by the mattress vendor","Countertops, granite and wall tiles, which you will choose later (some vendors quoted ₹55,000 to ₹1,30,000)","Curtains and blinds (only DLIFE, for 2 rooms)","Wooden swing in the hall (Classic quotes ₹60,000)","Chimney, hob, oven, microwave and fridge","Sinks and taps (Nipun quotes ₹13,500 for the kitchen sink and wash basin, without taps)","Pendant lights and chandelier","Sofa, dining table and mattresses","Dark wood panel beside the sofa (for the sofa back wall, Decor Space quotes ₹25,000, Nipun ₹35,000 and Classic ₹52,800)","Smart lock on the main door","Wall art and planters","Plumbing and civil work"],
+unquoted: ["Headboard cushioning, about ₹5,000, usually done by the mattress vendor","Countertops, granite and wall tiles, which you will choose later (some vendors quoted ₹55,000 to ₹1,40,500)","Curtains and blinds (Faithwood quotes ₹1,36,250)","Wooden swing in the hall (Classic quotes ₹60,000)","Chimney, hob, oven, microwave and fridge","Sinks and taps (Nipun quotes ₹13,500 for the kitchen sink and wash basin, without taps, and Faithwood ₹15,000 for the kitchen sink and tap)","Ceiling and exhaust fans (Faithwood quotes ₹39,600, and Greenview includes them with its lights)","Pendant lights and chandelier","Sofa, dining table and mattresses","Dark wood panel beside the sofa (for the sofa back wall, Decor Space quotes ₹25,000, Nipun ₹35,000 and Classic ₹52,800)","Smart lock on the main door","Wall art and planters","Plumbing and civil work"],
 
 /* rating: good | ask | risk | none */
 specs: [
@@ -505,116 +553,139 @@ specs: [
    elevated:["ask","VANM 710 BWP plywood. Thickness not stated."],
    william:["good","16 mm Avanthi Gold 710 BWP plywood. 18 mm in the room they call GBR."],
    greenview:["good","19 mm Gurjan red-core marine plywood, 710 grade BWP, termite proof"], naisthika:["ask","Century Sainik plywood. Grade (710 or not) and thickness not stated."], infinite:["ask","710 BWP plywood for all woodwork. Brand and thickness not stated."], decor:["ask","Gurjan BWP plywood, ISI 710. Brand and thickness not stated."], oriva:["good","18 mm Gurjan BWP plywood, IS 710. Brand not stated."],
-   nipun:["ask","18 mm BWP plywood. Two variants are listed, Gurjan (“Basic”) and Century Sainik (“Mid”), but not which one is priced. 710 grade not stated."], classic:["risk","The quote contradicts itself: Century 710 BWP on one page; on another, 18 mm IS 303 ply of their own brand (Foxin or Tusker), with Century costing extra."]}},
+   nipun:["ask","18 mm BWP plywood. Gurjan and Century Sainik variants are listed, but not which one is used for each item. 710 grade not stated."], classic:["risk","The quote contradicts itself: Century 710 BWP on one page; on another, 18 mm IS 303 ply of their own brand (Foxin or Tusker), with Century costing extra."],
+   faithwood:["risk","16 mm plywood, BWP named only for the kitchen. “Century or any equivalent”, so the brand can change. 710 grade not stated."]}},
   {name:"Shutters (doors)", m:["shutter"], help:"18 mm is the usual shutter thickness. Thinner tall doors are more likely to bend.", v:{
    dlife:["good","18 mm fibreboard (D-HFB)"], elevated:["ask","Core and thickness not stated"], william:["risk","16 mm plywood in most rooms, 18 mm in one"], greenview:["good","19 mm Gurjan plywood. The spec names one board for all work."], naisthika:["ask","Block board. Thickness not stated."], infinite:["ask","710 plywood or block board. Which one, and what thickness, is not stated."], decor:["ask","710 plywood, the only board named. Thickness not stated."], oriva:["good","18 mm Gurjan BWP plywood, IS 710"],
-   nipun:["ask","18 mm BWP plywood is the only board named. Shutters not mentioned separately."], classic:["ask","18 mm HDHMR for doors, and 18 or 25 mm pine block board for sliding doors"]}},
+   nipun:["ask","18 mm BWP plywood is the only board named. Shutters not mentioned separately."], classic:["ask","18 mm HDHMR for doors, and 18 or 25 mm pine block board for sliding doors"],
+   faithwood:["risk","16 mm plywood, the thinnest quoted along with William"]}},
   {name:"Back panel", m:["back"], v:{dlife:["good","7.5 mm fibreboard or ply"], elevated:["ask","Not stated"], william:["good","8 mm plywood"], greenview:["ask","Not stated"], naisthika:["ask","Not stated"], infinite:["ask","Not stated"], decor:["ask","Not stated"], oriva:["ask","6 mm plywood. Others use 7.5 to 8 mm."],
-   nipun:["good","9 mm BWP plywood"], classic:["good","9 mm plywood"]}},
+   nipun:["good","9 mm BWP plywood"], classic:["good","9 mm plywood"],
+   faithwood:["ask","Not stated"]}},
   {name:"Wall panelling", m:["tvback", "door"], v:{dlife:["good","18 mm laminated fibreboard"], elevated:["ask","Veneer, POP or wallpaper. Base board not stated."], william:["good","Century HDHMR"], greenview:["ask","Laminate finish. Base board not stated separately."], naisthika:["ask","Plywood with laminate, louvers or rafters. Which one is not stated."], infinite:["ask","Laminate or louvers. Base board not stated."], decor:["ask","Not stated"], oriva:["ask","Not stated separately"],
-   nipun:["ask","Not stated separately"], classic:["ask","Not stated"]}}
+   nipun:["ask","Not stated separately"], classic:["ask","Not stated"],
+   faithwood:["ask","Ply framing with POP for the TV wall, ply with laminate for the sofa wall and arch. Thickness not stated."]}}
  ]},
  {group:"Finish", rows:[
   {name:"Outside finish", m:["outlam"], help:"Veneer is real wood and needs polish. Laminate is cheaper and tougher. They should not be compared at the same rate.", v:{
    dlife:["ask","“A1 series” laminate. Brand, thickness and catalogue not stated."],
    elevated:["ask","Mostly veneer, laminate in kitchen. Several lines say “veneer / laminate” without choosing. Polish type not stated."],
    william:["ask","Now “2 mm, ₹1,500 to ₹3,000, veneer sheets”, listed under laminates. Laminate or veneer, and where, is not clear. It was 1 mm laminate before."], greenview:["good","1 mm Virgo or Croma laminate, ₹1,600 (probably per sheet)"], naisthika:["ask","Laminate: Greenlam, Virgo, Stylam, Koyoo or Advance. Thickness and price not stated."], infinite:["ask","1 mm laminate. Brand and price not stated."], decor:["good","1 mm Virgo laminate, ₹1,500 to ₹2,500 (probably per sheet)"], oriva:["ask","About 1 mm laminate. Brand and price not stated."],
-   nipun:["good","1 mm Virgo laminate. Price per sheet not stated."], classic:["ask","1 mm laminate, up to ₹1,400 per sheet. You pay the difference above that. Brand not stated."]}},
+   nipun:["good","1 mm Virgo laminate. Price per sheet not stated."], classic:["ask","1 mm laminate, up to ₹1,400 per sheet. You pay the difference above that. Brand not stated."],
+   faithwood:["ask","Laminate: Greenlam, Merino, Century “or any equivalent”. Veneer on the main door and shoe rack. Thickness and price not stated."]}},
   {name:"Inside finish", m:["inlam"], v:{dlife:["ask","Laminated boards. Colour and thickness not stated."], elevated:["ask","Not stated"], william:["good","0.8 mm fabric laminate"], greenview:["good","Virgo liner laminate"], naisthika:["ask","Not stated"], infinite:["good","0.8 mm off-white laminate"], decor:["ask","Not stated"], oriva:["good","0.8 mm laminate"],
-   nipun:["ask","Not stated"], classic:["good","0.8 mm off-white or fabric laminate"]}},
+   nipun:["ask","Not stated"], classic:["good","0.8 mm off-white or fabric laminate"],
+   faithwood:["ask","Not stated"]}},
   {name:"Edge banding", m:["edge"], v:{dlife:["good","Rehau"], elevated:["ask","Not stated"], william:["ask","Not stated"], greenview:["good","2 mm PVC"], naisthika:["ask","PVC. Brand and thickness not stated."], infinite:["ask","All sides banded. Brand and thickness not stated."], decor:["good","1.5 mm PVC, Jyothi Plus"], oriva:["good","PVC, 2 mm on visible edges and 0.8 to 1 mm inside"],
-   nipun:["ask","Mentioned. Brand and thickness not stated."], classic:["good","Rehau PVC, 2 mm on shutters and 0.8 mm on the body"]}},
+   nipun:["ask","Mentioned. Brand and thickness not stated."], classic:["good","Rehau PVC, 2 mm on shutters and 0.8 mm on the body"],
+   faithwood:["ask","Not stated"]}},
   {name:"Master wardrobe doors", m:["sliding"], help:"Your design shows sliding lacquered glass doors.", v:{
    dlife:["risk","Hinged, laminate"], elevated:["good","Sliding, veneer and lacquered glass"], william:["risk","Openable. Sliding and glass are extra."], greenview:["good","Sliding, Saint-Gobain lacquered glass"], naisthika:["risk","Laminate shutters. Sliding and glass are not mentioned."], infinite:["ask","Glass, Saint-Gobain or Modi Guard. Sliding not stated."], decor:["good","Sliding, Aristo glass with C profile"], oriva:["ask","Glass where the design shows it. Sliding not stated, finish to be confirmed."],
-   nipun:["ask","Not described. Sliding and glass are not mentioned."], classic:["ask","“Aristo”. Sliding and glass not stated, and the terms charge Aristo and glass as extras."]}},
+   nipun:["good","Sliding, Aristo glass. Glass type not stated."], classic:["ask","“Aristo”. Sliding and glass not stated, and the terms charge Aristo and glass as extras."],
+   faithwood:["good","Sliding, Aristo, as you select. Lacquered glass not named."]}},
   {name:"Kitchen shutters", m:["kshutter", "khandle"], help:"Your design shows high-gloss, handleless shutters.", v:{
    dlife:["ask","Laminate with Hettich profile handles. Gloss not confirmed."], elevated:["ask","Laminate. Gloss and handles not stated."], william:["risk","Finish not stated. Handleless is extra."], greenview:["ask","G profile handles included. Gloss finish not confirmed."], naisthika:["ask","Laminate below, profile glass above. Gloss and handles not stated."], infinite:["ask","High gloss with profile or glass doors. Stainless steel handles, while the design is handleless."], decor:["ask","1.5 mm acrylic, ₹4,500 to ₹5,500 (probably per sheet). Fabulous handles, while the design is handleless."], oriva:["ask","Laminate with Hettich handles or profiles. Gloss not confirmed."],
-   nipun:["ask","Laminate. Gloss and handles not stated."], classic:["ask","Acrylic. Brand not stated. PVD-coated steel handles, while the design is handleless."]}}
+   nipun:["ask","Laminate. Gloss and handles not stated."], classic:["ask","Acrylic. Brand not stated. PVD-coated steel handles, while the design is handleless."],
+   faithwood:["ask","Base: the title says acrylic, the description says laminate. Wall and loft: laminate. “Basic” handles, while the design is handleless."]}}
  ]},
  {group:"Hardware", rows:[
   {name:"Hinges", m:["hinge"], v:{dlife:["good","Hafele or Hettich, stainless steel, soft-close"], elevated:["good","Ebco or Nimmi, soft-close"], william:["good","Nimmi, soft-close"], greenview:["good","Hettich, soft-close"], naisthika:["good","Nimmi, soft-close"], infinite:["good","Ebco or Nimmi, soft-close"], decor:["good","Hettich, soft-close, 10-year company warranty"], oriva:["good","Hettich, soft-close"],
-   nipun:["ask","Ebco. Soft-close not stated."], classic:["ask","Hafele on one page. Another page says Hafele and Hettich cost extra. Soft-close not stated."]}},
+   nipun:["ask","Ebco. Soft-close not stated."], classic:["ask","Hafele on one page. Another page says Hafele and Hettich cost extra. Soft-close not stated."],
+   faithwood:["ask","Hettich, Ebco “or any equivalent”, soft-close. Which one is not stated."]}},
   {name:"Drawer channels", m:["channel"], v:{dlife:["good","Hafele or Hettich, soft-close"], elevated:["good","Ebco or Nimmi, soft-close"], william:["good","Nimmi telescopic, soft-close"], greenview:["ask","Hettich named for hinges and baskets. Channels not listed."], naisthika:["good","Nimmi, soft-close"], infinite:["good","Ebco or Nimmi, soft-close"], decor:["good","Hettich telescopic, soft-close"], oriva:["good","Hettich, soft-close"],
-   nipun:["ask","Ebco. Type and soft-close not stated."], classic:["ask","Hafele hardware on one page. The other page lists Ebco or Nimmi for the sliding set."]}},
+   nipun:["ask","Hettich in place of Ebco, for ₹20,000 more. Soft-close not stated."], classic:["ask","Hafele hardware on one page. The other page lists Ebco or Nimmi for the sliding set."],
+   faithwood:["ask","Hettich, Ebco “or any equivalent”, soft-close. Which one is not stated."]}},
   {name:"Kitchen fittings", m:["kbasket", "kpull"], v:{dlife:["risk","Hettich, but only 3 pieces"], elevated:["ask","Widest list, but no brand or count"], william:["good","Nimmi, 9 tandem boxes and 5 other fittings"], greenview:["ask","Hettich, 5 tandem baskets, plus Burlin pantry unit and magic corner. Bottle pull-out brand not stated. Rest is “all comfort accessories”."], naisthika:["good","7 tandem baskets, bottle pull-out, 2 wicker baskets and a pantry unit. Nimmi hardware."], infinite:["ask","Ebco or Nimmi, 4 tandem baskets, a bottle pull-out and 2 wicker baskets"], decor:["risk","7 tandem boxes only. No pull-outs, corner unit or baskets."], oriva:["risk","No list, count or price"],
-   nipun:["good","7 Hettich tandem baskets, 2 Ebco wicker baskets, a pantry unit, 2 thali trays and a cutlery inlet"], classic:["ask","11 Hafele tandem boxes and an Olive tall unit. No pull-outs or corner unit."]}},
+   nipun:["good","7 Hettich tandem baskets, 2 Ebco wicker baskets, a pantry unit, 2 thali trays and a cutlery inlet"], classic:["ask","11 Hafele tandem boxes and an Olive tall unit. No pull-outs or corner unit."],
+   faithwood:["good","All Hettich: 9 Innotech drawers, a bottle pull-out, a cutlery tray and 2 wicker baskets. No pantry pull-out or corner unit."]}},
   {name:"Wardrobe drawers", v:{dlife:["ask","2 per wardrobe, others charged"], elevated:["ask","Bottom drawers priced by area, count not stated"], william:["ask","2 per wardrobe, then ₹3,500 each"], greenview:["ask","2 per wardrobe plus bottom drawers. Bottom drawer count not stated."], naisthika:["ask","Not stated"], infinite:["ask","Bottom drawers in master, 2 in the office. None listed for the guest room."], decor:["ask","2 per 3 ft of wardrobe, then ₹2,500 each, or ₹3,000 if big"], oriva:["ask","Not stated"],
-   nipun:["ask","Not stated"], classic:["ask","Not stated"]}}
+   nipun:["ask","Not stated"], classic:["ask","Not stated"],
+   faithwood:["ask","Not stated"]}}
  ]},
  {group:"Finishing works", rows:[
   {name:"False ceiling material", m:["ceiling"], v:{dlife:["good","Saint-Gobain gypsum"], elevated:["good","Gyproc Saint-Gobain, Ultra channel"], william:["ask","Not stated"], greenview:["good","Saint-Gobain gypsum, Ultra channels"], naisthika:["good","Gyproc board, Ultra channels"], infinite:["good","Gyproc Saint-Gobain 12 mm, Ultra channels 0.6 mm"], decor:["ask","Not stated"], oriva:["ask","Not stated"],
-   nipun:["good","Saint-Gobain boards, Bright Ultra channels"], classic:["good","Saint-Gobain gypsum, Ultra channels"]}},
+   nipun:["good","Saint-Gobain boards, Bright Ultra channels"], classic:["good","Saint-Gobain gypsum, Ultra channels"],
+   faithwood:["good","Gyproc or Saint-Gobain 12 mm gypsum, 0.5 mm Ultra or Jindal channels"]}},
   {name:"Paint", m:["paint"], v:{dlife:["risk","Asian premium emulsion, 2 coats. Ceiling area only."], elevated:["ask","Brand and coats not stated"], william:["ask","Brand and coats not stated"], greenview:["good","Asian Paints premium, full house"], naisthika:["ask","Asian Paints on walls. Product and coats not stated."], infinite:["risk","Painting is not quoted"], decor:["ask","Now quoted at ₹55,000. Only putty and Asian Paints primer are named. Paint and coats not stated."], oriva:["ask","“Royal”, probably Asian Paints Royale. Brand and coats not stated."],
-   nipun:["ask","Birla putty, 1 coat of primer and 2 coats of paint. Paint brand not stated."], classic:["ask","“Plain”. Brand and coats not stated."]}},
+   nipun:["good","Apcolite, 2 coats, with Birla putty and 1 coat of primer"], classic:["ask","“Plain”. Brand and coats not stated."],
+   faithwood:["good","Asian Paints, 2 coats on 1,650 sq ft of ceiling and 2,800 sq ft of walls. Product not stated."]}},
   {name:"Light brand", m:["light"], v:{dlife:["ask","Crompton, LUM, Luker or Philips"], elevated:["ask","Not stated"], william:["ask","Not stated"], greenview:["good","Havells"], naisthika:["ask","Not stated"], infinite:["ask","Price line says Philips, Crompton or GO; the spec says Wipro or Crompton. Profile lights are unbranded."], decor:["ask","Not stated"], oriva:["ask","Lights are not mentioned"],
-   nipun:["good","Philips round lights. Profile lights have 2 years’ warranty, brand not stated."], classic:["ask","“ASE lights”. Not clear if this is a brand."]}}
+   nipun:["good","Philips round lights. Profile lights have 2 years’ warranty, brand not stated."], classic:["ask","“ASE lights”. Not clear if this is a brand."],
+   faithwood:["good","Wipro, with wattage and count. Profile light brand not stated."]}}
  ]},
  {group:"Terms and protection", rows:[
   {name:"Warranty", v:{
    dlife:["good","10 years on woodwork, 5 years on fittings. Water damage not covered."], elevated:["ask","30 years on plywood. Nothing on workmanship."], william:["risk","Not stated"], greenview:["risk","Not stated, except “lifetime” on Hettich baskets"], naisthika:["risk","Not stated"], infinite:["risk","Not stated. Not responsible for physical damage after the work."], decor:["ask","10 years on Hettich hardware. Nothing on plywood or workmanship."], oriva:["risk","Not stated"],
-   nipun:["good","12 months on workmanship, 10 years on products. Water damage not covered."], classic:["good","10 years, with 5 years of free service. Ask what it covers, as the board terms differ by material."]}},
+   nipun:["good","12 months on workmanship, 10 years on products. Water damage not covered."], classic:["good","10 years, with 5 years of free service. Ask what it covers, as the board terms differ by material."],
+   faithwood:["ask","2 to 10 years, depending on the material. No list, and nothing on workmanship."]}},
   {name:"Time to finish", v:{
    dlife:["ask","“40 working days” in the brochure, with conditions"], elevated:["good","90 working days from start"], william:["risk","Not stated"], greenview:["risk","Not stated"], naisthika:["good","45 days after the design is final"], infinite:["risk","Not stated"], decor:["risk","Not stated"], oriva:["risk","Not stated"],
-   nipun:["risk","Not stated"], classic:["risk","Not stated"]}},
+   nipun:["risk","Not stated"], classic:["risk","Not stated"],
+   faithwood:["good","60 to 75 working days, after 15 to 45 working days for design"]}},
   {name:"GST", help:"A proper GST bill also helps you if you need to claim warranty.", v:{
    dlife:["good","18% extra, clearly stated"], elevated:["ask","Included in the price. Their written terms still say 18% extra on bank payments, so get that corrected."], william:["ask","Included in the price, but not written in the quote."], greenview:["ask","Included in the price, but not written in the quotes."], naisthika:["ask","Included in the price, as you negotiated. The quote still says GST is not included, so get that corrected."], infinite:["ask","Included in the price, but not written in the quote."], decor:["ask","Treated as included. The document has a GST number and is titled “Tax Invoice”, but charges 0% GST. Get “GST included” in writing."], oriva:["ask","Treated as included. The quote says GST, “if applicable”, will be shown in the final invoice, so get “GST included” in writing."],
-   nipun:["ask","Treated as included. The quote does not mention GST, so get “GST included” in writing."], classic:["ask","Treated as included. The GST row says 9% and then “NON”, and nothing is added. Get “GST included” in writing."]}},
+   nipun:["ask","Treated as included. The quote does not mention GST, so get “GST included” in writing."], classic:["ask","Treated as included. The GST row says 9% and then “NON”, and nothing is added. Get “GST included” in writing."],
+   faithwood:["risk","Treated as included, like your other local vendors. But the quote says 18% GST is extra, which would add about ₹4.5 lakh. Settle this first."]}},
   {name:"Payment stages", help:"The more you hold back until the work is finished, the safer you are.", v:{
    dlife:["risk","10% first, up to 50% before production, almost all the rest before dispatch. Only ₹20,000 is held until the end."],
    elevated:["ask","50% advance, 25%, 20%, then 5% at completion"],
    william:["risk","10% booking, 50% before production, 35% before shipment, 5% at handover"],
    greenview:["risk","5%, 45%, 20%, 20%, 10%, then ₹30,000 at the end. The stages reach 100% before that last ₹30,000."], naisthika:["risk","10% to start design, 40% before work, 45% before hardware and finishes arrive, 5% at handover"], infinite:["risk","10%, 40%, 30%, 15%, then 5%. Glass and handles are fixed only after the last payment."], decor:["risk","Not stated"], oriva:["good","10% at booking, 40% before production, 40% during delivery and installation, 10% after completion and fixing defects"],
-   nipun:["ask","10% to book, 40% before work, 40% after 60% of the work, 10% before handover. Glass is fixed only after the last payment."], classic:["risk","15% to book, 20%, 25%, 25%, 10%, then 5% when handles are fitted at 90% of the work. Nothing is held until the end."]}},
+   nipun:["ask","10% to book, 40% before work, 40% after 60% of the work, 10% before handover. Glass is fixed only after the last payment."], classic:["risk","15% to book, 20%, 25%, 25%, 10%, then 5% when handles are fitted at 90% of the work. Nothing is held until the end."],
+   faithwood:["risk","10% to start design, 40% after design, 45% when material reaches the site, 5% after the final bill"]}},
   {name:"Refund and changes", v:{
    dlife:["risk","No refunds, changes or cancellation after signing"], elevated:["ask","Design changes charged extra"], william:["risk","Any item not in the quote is added to the final bill"], greenview:["ask","Extra work charged. Price moves with design or material changes."], naisthika:["ask","Extra work charged by labour and materials"], infinite:["ask","Design changes and added work charged extra"], decor:["risk","No design changes on site once it is frozen. Lights are added to the bill later."], oriva:["ask","Any addition or change is priced separately"],
-   nipun:["ask","Advance is not refundable once design or buying starts. Changes after approval are charged."], classic:["risk","The 15% booking amount is not refundable. Special finishes are charged by requirement."]}},
+   nipun:["ask","Advance is not refundable once design or buying starts. Changes after approval are charged."], classic:["risk","The 15% booking amount is not refundable. Special finishes are charged by requirement."],
+   faithwood:["ask","Not stated. All costs are revised after design and again on actual work."]}},
   {name:"Final measurement", help:"Area-based quotes should be re-measured with you present.", v:{
    dlife:["good","Fixed sizes in the work order"], elevated:["ask","May vary with actual measurements"], william:["risk","Re-measurement after completion is not permitted"], greenview:["risk","Final price may move 5 to 10% after measurement"], naisthika:["risk","Called a tentative quote that will vary after the design is final"], infinite:["good","Measured on site, with joint re-checking and your approval of the revised quote"], decor:["risk","Final quotation comes only after the wood work is done, from measurements taken then"], oriva:["ask","All quantities are provisional until measured at site"],
-   nipun:["ask","Not stated"], classic:["risk","Called a tentative estimate, with later payments based on a final bill of quantities. Sizes like 9.6 ft are read as decimals, which adds area if they mean 9 ft 6 in."]}},
+   nipun:["ask","Not stated"], classic:["risk","Called a tentative estimate, with later payments based on a final bill of quantities. Sizes like 9.6 ft are read as decimals, which adds area if they mean 9 ft 6 in."],
+   faithwood:["risk","Called tentative. The final bill follows the actual work done, after measurement."]}},
   {name:"Price validity", v:{
    dlife:["risk","Valid only until 31 Dec 2026"], elevated:["ask","Not stated"], william:["ask","Not stated"], greenview:["ask","Not stated"], naisthika:["good","30 days, until 26 Jan 2027"], infinite:["ask","Not stated"], decor:["ask","Not stated"], oriva:["ask","15 days, but the quote has no date"],
-   nipun:["good","15 days, until 14 Jan 2027"], classic:["ask","Not stated"]}}
+   nipun:["good","15 days, until 15 Jan 2027"], classic:["ask","Not stated"],
+   faithwood:["ask","Not stated"]}}
  ]}
 ],
 
 /* Material questions. v: what the quote already says, then 1 if it still needs asking, 0 if it is clear. No entry = nothing stated. */
 materials: [
  {group:"All cabinets and wardrobes", rows:[
-  {id:"ply", label:"Plywood or board brand", q:"Which brand and grade of plywood or board do you use? Is it the same in every room?", v:{dlife:["DLIFE’s own fibreboard (D-HFB); Gurjan ply and PVC board in the kitchen",0],elevated:["VANM 710 BWP plywood",0],william:["Avanthi Gold 710 plywood",0],greenview:["Gurjan red-core marine ply, 710 grade. Brand not stated.",1],naisthika:["Century Sainik. Grade not stated.",1],infinite:["710 BWP plywood. Brand not stated.",1],decor:["Gurjan BWP plywood, ISI 710. Brand not stated.",1],oriva:["Gurjan BWP plywood, IS 710. Brand not stated.",1],nipun:["18 mm BWP, Gurjan or Century Sainik. Which one is priced is not stated.",1],classic:["Century 710 BWP on one page, own brand Foxin or Tusker (IS 303) on another. Which one?",1]}},
-  {id:"carcass", label:"Carcass thickness", q:"What is the thickness of the carcass (cabinet body)?", v:{dlife:["17 mm",0],william:["16 mm, 18 mm in one room",0],greenview:["19 mm",0],oriva:["18 mm",0],nipun:["18 mm",0],classic:["18 mm",0]}},
-  {id:"shutter", label:"Shutter thickness", q:"What is the thickness of the shutters (doors), and which board are they made of?", v:{dlife:["18 mm fibreboard",0],william:["16 mm plywood, 18 mm in one room",0],greenview:["19 mm named for all work. Shutters not mentioned separately.",1],naisthika:["Block board. Thickness not stated.",1],infinite:["710 plywood or block board. Thickness not stated.",1],decor:["710 plywood. Thickness not stated.",1],oriva:["18 mm Gurjan plywood",0],nipun:["18 mm plywood is the only board named. Shutters not mentioned separately.",1],classic:["18 mm HDHMR; pine block board for sliding doors",0]}},
+  {id:"ply", label:"Plywood or board brand", q:"Which brand and grade of plywood or board do you use? Is it the same in every room?", v:{dlife:["DLIFE’s own fibreboard (D-HFB); Gurjan ply and PVC board in the kitchen",0],elevated:["VANM 710 BWP plywood",0],william:["Avanthi Gold 710 plywood",0],greenview:["Gurjan red-core marine ply, 710 grade. Brand not stated.",1],naisthika:["Century Sainik. Grade not stated.",1],infinite:["710 BWP plywood. Brand not stated.",1],decor:["Gurjan BWP plywood, ISI 710. Brand not stated.",1],oriva:["Gurjan BWP plywood, IS 710. Brand not stated.",1],nipun:["18 mm BWP, Gurjan or Century Sainik. Which one is used where is not stated.",1],classic:["Century 710 BWP on one page, own brand Foxin or Tusker (IS 303) on another. Which one?",1],faithwood:["Century “or any equivalent”. Grade not stated outside the kitchen.",1]}},
+  {id:"carcass", label:"Carcass thickness", q:"What is the thickness of the carcass (cabinet body)?", v:{dlife:["17 mm",0],william:["16 mm, 18 mm in one room",0],greenview:["19 mm",0],oriva:["18 mm",0],nipun:["18 mm",0],classic:["18 mm",0],faithwood:["16 mm",0]}},
+  {id:"shutter", label:"Shutter thickness", q:"What is the thickness of the shutters (doors), and which board are they made of?", v:{dlife:["18 mm fibreboard",0],william:["16 mm plywood, 18 mm in one room",0],greenview:["19 mm named for all work. Shutters not mentioned separately.",1],naisthika:["Block board. Thickness not stated.",1],infinite:["710 plywood or block board. Thickness not stated.",1],decor:["710 plywood. Thickness not stated.",1],oriva:["18 mm Gurjan plywood",0],nipun:["18 mm plywood is the only board named. Shutters not mentioned separately.",1],classic:["18 mm HDHMR; pine block board for sliding doors",0],faithwood:["16 mm plywood",0]}},
   {id:"back", label:"Back panel", q:"What is the material and thickness of the back panel?", v:{dlife:["7.5 mm",0],william:["8 mm plywood",0],oriva:["6 mm plywood",0],nipun:["9 mm BWP plywood",0],classic:["9 mm plywood",0]}},
-  {id:"outlam", label:"Outside finish", q:"What is the outside finish: laminate, veneer, acrylic or PU? Which brand, thickness and price per sheet?", v:{dlife:["“A1 series” laminate. Brand and thickness not stated.",1],elevated:["Mostly veneer, some “veneer / laminate”. Brand and polish not stated.",1],william:["2 mm “veneer sheets” listed under laminates, ₹1,500 to ₹3,000. Which one, and brand, not stated.",1],greenview:["Virgo or Croma laminate, 1 mm, ₹1,600",0],naisthika:["Greenlam, Virgo, Stylam, Koyoo or Advance laminate. Thickness not stated.",1],infinite:["1 mm laminate. Brand not stated.",1],decor:["Virgo laminate, 1 mm, ₹1,500 to ₹2,500",0],oriva:["Laminate, about 1 mm. Brand and price not stated.",1],nipun:["Virgo laminate, 1 mm. Price per sheet not stated.",1],classic:["1 mm laminate, up to ₹1,400 per sheet. Brand not stated.",1]}},
+  {id:"outlam", label:"Outside finish", q:"What is the outside finish: laminate, veneer, acrylic or PU? Which brand, thickness and price per sheet?", v:{dlife:["“A1 series” laminate. Brand and thickness not stated.",1],elevated:["Mostly veneer, some “veneer / laminate”. Brand and polish not stated.",1],william:["2 mm “veneer sheets” listed under laminates, ₹1,500 to ₹3,000. Which one, and brand, not stated.",1],greenview:["Virgo or Croma laminate, 1 mm, ₹1,600",0],naisthika:["Greenlam, Virgo, Stylam, Koyoo or Advance laminate. Thickness not stated.",1],infinite:["1 mm laminate. Brand not stated.",1],decor:["Virgo laminate, 1 mm, ₹1,500 to ₹2,500",0],oriva:["Laminate, about 1 mm. Brand and price not stated.",1],nipun:["Virgo laminate, 1 mm. Price per sheet not stated.",1],classic:["1 mm laminate, up to ₹1,400 per sheet. Brand not stated.",1],faithwood:["Greenlam, Merino, Century “or any equivalent”; veneer on the main door and shoe rack. Thickness not stated.",1]}},
   {id:"inlam", label:"Inside finish", q:"Which brand and thickness of laminate is used inside the cabinets?", v:{dlife:["Laminated boards. Details not stated.",1],william:["0.8 mm fabric laminate. Brand not stated.",1],greenview:["Virgo liner laminate. Thickness not stated.",1],infinite:["0.8 mm off-white laminate. Brand not stated.",1],oriva:["0.8 mm laminate. Brand not stated.",1],classic:["0.8 mm off-white or fabric laminate. Brand not stated.",1]}},
   {id:"edge", label:"Edge banding", q:"Which brand and thickness of edge banding is used, and is it machine pressed?", v:{dlife:["Rehau",0],greenview:["2 mm PVC. Brand not stated.",1],naisthika:["PVC. Brand and thickness not stated.",1],infinite:["All sides banded. Brand and thickness not stated.",1],decor:["Jyothi Plus PVC, 1.5 mm. Machine pressed or not is not stated.",1],oriva:["PVC, 2 mm visible and 0.8 to 1 mm inside. Brand not stated.",1],nipun:["Edge banding mentioned. Brand and thickness not stated.",1],classic:["Rehau PVC, 2 mm on shutters and 0.8 mm on the body",0]}},
   {id:"glue", label:"Adhesive", q:"Which adhesive do you use, by brand and grade? Is it waterproof in the kitchen and wash areas?", v:{infinite:["Fevicol. Grade not stated.",1],decor:["Fevicol Hyper. Water resistance not stated.",1]}}
  ]},
  {group:"TV unit and wall panels", rows:[
-  {id:"tvback", label:"TV background", q:"What material is used for the wall behind the TV: plywood, HDHMR, MDF, PVC or POP? What thickness and finish?", v:{dlife:["18 mm laminated fibreboard with PVC moulding",0],elevated:["POP punning and highlighter paint. No board mentioned.",1],william:["Century HDHMR. Thickness and finish not stated.",1],greenview:["“Frame type”. Board and finish not stated.",1],naisthika:["No TV wall panelling quoted",1],infinite:["Laminate. Board not stated.",1],nipun:["Priced as a box unit. Board and finish of the wall panel not stated.",1],classic:["Century BWP plywood with laminate",0]}},
+  {id:"tvback", label:"TV background", q:"What material is used for the wall behind the TV: plywood, HDHMR, MDF, PVC or POP? What thickness and finish?", v:{dlife:["18 mm laminated fibreboard with PVC moulding",0],elevated:["POP punning and highlighter paint. No board mentioned.",1],william:["Century HDHMR. Thickness and finish not stated.",1],greenview:["“Frame type”. Board and finish not stated.",1],naisthika:["No TV wall panelling quoted",1],infinite:["Laminate. Board not stated.",1],nipun:["Priced as a box unit. Board and finish of the wall panel not stated.",1],classic:["Century BWP plywood with laminate",0],faithwood:["Ply framing with POP finish",0]}},
   {id:"tvart", label:"TV wall art panels", q:"What are the two textured art panels on the TV wall made of, and are they included?", v:{}},
-  {id:"door", label:"Main door panelling", q:"What board and finish is used for the main door panelling? Can it take heat and moisture outside?", v:{elevated:["Veneer and texture paint. Board not stated.",1],william:["HDHMR. Finish not stated.",1],greenview:["Laminate. Board not stated.",1],naisthika:["Plywood with laminate, louvers or rafters. Which one?",1],infinite:["Laminate or louvers. Board not stated.",1],decor:["“Wood design”. Board and finish not stated.",1],nipun:["“Panel”. Board and finish not stated.",1],classic:["“Elevation”. Board and finish not stated.",1]}},
-  {id:"head", label:"Headboards", q:"What are the bed headboards made of? Which fabric or leatherette, and which foam?", v:{dlife:["Beds and headboards removed from the revised quote",1],elevated:["“Headboard”. Material not stated.",1],naisthika:["Cushioned headboard included. Fabric and foam not stated.",1],nipun:["“Frame”, for all three beds. Cushion, fabric and foam not stated.",1],classic:["Cushioned headboard in the master only. Fabric and foam not stated.",1]}}
+  {id:"door", label:"Main door panelling", q:"What board and finish is used for the main door panelling? Can it take heat and moisture outside?", v:{elevated:["Veneer and texture paint. Board not stated.",1],william:["HDHMR. Finish not stated.",1],greenview:["Laminate. Board not stated.",1],naisthika:["Plywood with laminate, louvers or rafters. Which one?",1],infinite:["Laminate or louvers. Board not stated.",1],decor:["“Wood design”. Board and finish not stated.",1],nipun:["“Panel”. Board and finish not stated.",1],classic:["“Elevation”. Board and finish not stated.",1],faithwood:["Veneer with polish on the existing door. Heat and moisture not mentioned.",1]}},
+  {id:"head", label:"Headboards", q:"What are the bed headboards made of? Which fabric or leatherette, and which foam?", v:{dlife:["Headboard included with both beds. Material and cushion not stated.",1],elevated:["“Headboard”. Material not stated.",1],naisthika:["Cushioned headboard included. Fabric and foam not stated.",1],nipun:["“Frame”, for all three beds. Cushion, fabric and foam not stated.",1],classic:["Cushioned headboard in the master only. Fabric and foam not stated.",1],faithwood:["“Cushion work” included for both beds. Fabric and foam not stated.",1]}}
  ]},
  {group:"Kitchen", rows:[
-  {id:"kbase", label:"Kitchen base and sink area", q:"Which board is used for the kitchen base cabinets, and what protects the sink cabinet from water?", v:{dlife:["17 mm PVC board with fibreboard",0],elevated:["VANM 710 plywood. Sink protection not stated.",1],william:["16 mm 710 plywood. Sink protection not stated.",1],greenview:["19 mm Gurjan 710 plywood. Sink protection not stated.",1],naisthika:["Century Sainik plywood. Sink protection not stated.",1],infinite:["710 BWP plywood. Sink protection not stated.",1],decor:["710 Gurjan plywood. Sink protection not stated.",1],oriva:["18 mm Gurjan 710 plywood. Sink protection not stated.",1],nipun:["18 mm BWP plywood. Sink protection not stated.",1],classic:["Century BWP plywood. Sink protection not stated.",1]}},
-  {id:"kshutter", label:"Kitchen shutter finish", q:"What is the finish of the kitchen shutters: gloss laminate, acrylic or PU? Which brand?", v:{dlife:["A1 series laminate. Gloss not confirmed.",1],elevated:["Laminate. Brand not stated.",1],naisthika:["Laminate, with profile glass on wall units. Gloss not stated.",1],infinite:["High gloss. Material and brand not stated.",1],decor:["Acrylic, 1.5 mm, ₹4,500 to ₹5,500. Brand not stated.",1],oriva:["Laminate. Gloss and brand not stated.",1],nipun:["Laminate. Gloss not stated.",1],classic:["Acrylic. Brand and thickness not stated.",1]}},
-  {id:"hinge", label:"Hinges", q:"Which brand and model of hinges do you use? Are they soft-close and stainless steel in the kitchen?", v:{dlife:["Hafele or Hettich, stainless steel, soft-close",0],elevated:["Ebco or Nimmi, soft-close. Which one?",1],william:["Nimmi, soft-close",0],greenview:["Hettich, soft-close",0],naisthika:["Nimmi, soft-close",0],infinite:["Ebco or Nimmi, soft-close. Which one?",1],decor:["Hettich, soft-close",0],oriva:["Hettich, soft-close",0],nipun:["Ebco. Soft-close not stated.",1],classic:["Hafele, but another page says it costs extra. Soft-close not stated.",1]}},
-  {id:"kbasket", label:"Baskets and tandem boxes", q:"Which brand are the baskets and tandem boxes, how many, and what weight can each carry?", v:{dlife:["Hettich, 3 pieces only",1],elevated:["Listed. Brand and count not stated.",1],william:["Nimmi, 9 tandem boxes. Weight not stated.",1],greenview:["Hettich, 5 tandem baskets. Weight not stated.",1],naisthika:["7 tandem baskets, Nimmi hardware. Weight not stated.",1],infinite:["Ebco or Nimmi, 4 tandem baskets. Weight not stated.",1],decor:["7 tandem boxes. Brand and weight not stated.",1],nipun:["Hettich, 7 tandem baskets. Weight not stated.",1],classic:["Hafele, 11 tandem boxes. Weight not stated.",1]}},
-  {id:"kpull", label:"Pull-outs and corner units", q:"Which brand are the bottle pull-out, pantry pull-out, magic corner and wicker baskets? Which of these are included?", v:{elevated:["All listed. Brand not stated.",1],william:["Bottle pull-out only. Brand not stated.",1],greenview:["Burlin pantry (6 + 6 baskets) and magic corner (2 + 2). Bottle pull-out brand not stated.",1],naisthika:["1 bottle pull-out, 2 wicker baskets, 1 pantry unit. Brand not stated.",1],infinite:["1 bottle pull-out and 2 PVC wicker baskets. No pantry pull-out or magic corner.",1],decor:["None quoted",1],nipun:["2 Ebco wicker baskets and a pantry unit. Pantry brand not stated. No bottle pull-out or magic corner.",1],classic:["Olive tall unit only",1]}},
+  {id:"kbase", label:"Kitchen base and sink area", q:"Which board is used for the kitchen base cabinets, and what protects the sink cabinet from water?", v:{dlife:["17 mm PVC board with fibreboard",0],elevated:["VANM 710 plywood. Sink protection not stated.",1],william:["16 mm 710 plywood. Sink protection not stated.",1],greenview:["19 mm Gurjan 710 plywood. Sink protection not stated.",1],naisthika:["Century Sainik plywood. Sink protection not stated.",1],infinite:["710 BWP plywood. Sink protection not stated.",1],decor:["710 Gurjan plywood. Sink protection not stated.",1],oriva:["18 mm Gurjan 710 plywood. Sink protection not stated.",1],nipun:["18 mm BWP plywood. Sink protection not stated.",1],classic:["Century BWP plywood. Sink protection not stated.",1],faithwood:["16 mm BWP plywood. Sink protection not stated.",1]}},
+  {id:"kshutter", label:"Kitchen shutter finish", q:"What is the finish of the kitchen shutters: gloss laminate, acrylic or PU? Which brand?", v:{dlife:["A1 series laminate. Gloss not confirmed.",1],elevated:["Laminate. Brand not stated.",1],naisthika:["Laminate, with profile glass on wall units. Gloss not stated.",1],infinite:["High gloss. Material and brand not stated.",1],decor:["Acrylic, 1.5 mm, ₹4,500 to ₹5,500. Brand not stated.",1],oriva:["Laminate. Gloss and brand not stated.",1],nipun:["Laminate. Gloss not stated.",1],classic:["Acrylic. Brand and thickness not stated.",1],faithwood:["Acrylic in the title, laminate in the description. Which one?",1]}},
+  {id:"hinge", label:"Hinges", q:"Which brand and model of hinges do you use? Are they soft-close and stainless steel in the kitchen?", v:{dlife:["Hafele or Hettich, stainless steel, soft-close",0],elevated:["Ebco or Nimmi, soft-close. Which one?",1],william:["Nimmi, soft-close",0],greenview:["Hettich, soft-close",0],naisthika:["Nimmi, soft-close",0],infinite:["Ebco or Nimmi, soft-close. Which one?",1],decor:["Hettich, soft-close",0],oriva:["Hettich, soft-close",0],nipun:["Ebco. Soft-close not stated.",1],classic:["Hafele, but another page says it costs extra. Soft-close not stated.",1],faithwood:["Hettich, Ebco or equivalent, soft-close. Which one?",1]}},
+  {id:"kbasket", label:"Baskets and tandem boxes", q:"Which brand are the baskets and tandem boxes, how many, and what weight can each carry?", v:{dlife:["Hettich, 3 pieces only",1],elevated:["Listed. Brand and count not stated.",1],william:["Nimmi, 9 tandem boxes. Weight not stated.",1],greenview:["Hettich, 5 tandem baskets. Weight not stated.",1],naisthika:["7 tandem baskets, Nimmi hardware. Weight not stated.",1],infinite:["Ebco or Nimmi, 4 tandem baskets. Weight not stated.",1],decor:["7 tandem boxes. Brand and weight not stated.",1],nipun:["Hettich, 7 tandem baskets. Weight not stated.",1],classic:["Hafele, 11 tandem boxes. Weight not stated.",1],faithwood:["Hettich Innotech, 9 drawers. Weight not stated.",1]}},
+  {id:"kpull", label:"Pull-outs and corner units", q:"Which brand are the bottle pull-out, pantry pull-out, magic corner and wicker baskets? Which of these are included?", v:{elevated:["All listed. Brand not stated.",1],william:["Bottle pull-out only. Brand not stated.",1],greenview:["Burlin pantry (6 + 6 baskets) and magic corner (2 + 2). Bottle pull-out brand not stated.",1],naisthika:["1 bottle pull-out, 2 wicker baskets, 1 pantry unit. Brand not stated.",1],infinite:["1 bottle pull-out and 2 PVC wicker baskets. No pantry pull-out or magic corner.",1],decor:["None quoted",1],nipun:["2 Ebco wicker baskets and a pantry unit. Pantry brand not stated. No bottle pull-out or magic corner.",1],classic:["Olive tall unit only",1],faithwood:["Hettich bottle pull-out and 2 Hettich wicker baskets. No pantry pull-out or magic corner.",0]}},
   {id:"klift", label:"Lift-up fittings", q:"Do any wall cabinets open upwards? Which brand of lift-up fitting is used?", v:{greenview:["Ebco Pro Lift",0]}},
-  {id:"khandle", label:"Handles", q:"Which brand and type of handles or profiles are used in the kitchen and wardrobes?", v:{dlife:["Hettich Seveso profile; hardwood on wardrobes",0],william:["Your choice, no budget stated. Handleless is extra.",1],greenview:["G profile in kitchen; others up to ₹300 each. Brand not stated.",1],infinite:["Stainless steel. Brand not stated.",1],decor:["Fabulous. Type not stated.",1],oriva:["Hettich handles or profiles",0],nipun:["“Premium handles”. Brand and type not stated.",1],classic:["PVD-coated 304 steel, up to 1 ft. Brand not stated.",1]}}
+  {id:"khandle", label:"Handles", q:"Which brand and type of handles or profiles are used in the kitchen and wardrobes?", v:{dlife:["Hettich Seveso profile; hardwood on wardrobes",0],william:["Your choice, no budget stated. Handleless is extra.",1],greenview:["G profile in kitchen; others up to ₹300 each. Brand not stated.",1],infinite:["Stainless steel. Brand not stated.",1],decor:["Fabulous. Type not stated.",1],oriva:["Hettich handles or profiles",0],nipun:["“Premium handles”. Brand and type not stated.",1],classic:["PVD-coated 304 steel, up to 1 ft. Brand not stated.",1],faithwood:["“Basic” handles. Brand and type not stated.",1]}}
  ]},
  {group:"Wardrobes and beds", rows:[
-  {id:"channel", label:"Drawer channels", q:"Which brand and type of drawer channels are used? What weight can they carry?", v:{dlife:["Hafele or Hettich, soft-close",0],elevated:["Ebco or Nimmi, soft-close. Which one?",1],william:["Nimmi telescopic, soft-close",0],naisthika:["Nimmi, soft-close",0],infinite:["Ebco or Nimmi, soft-close. Which one?",1],decor:["Hettich telescopic, soft-close",0],oriva:["Hettich, soft-close",0],nipun:["Ebco. Type and soft-close not stated.",1],classic:["Hafele, or Ebco and Nimmi. Which one?",1]}},
-  {id:"sliding", label:"Sliding wardrobe system", q:"For the master wardrobe, which brand is the sliding track and profile, and which glass is used?", v:{dlife:["Hinged doors quoted",1],elevated:["Lacquered glass. Track and glass brand not stated.",1],william:["Openable doors quoted. Aristo sliding is extra.",1],greenview:["Burlin profile, Saint-Gobain lacquered glass",0],naisthika:["Laminate shutters quoted. Sliding not mentioned.",1],infinite:["Saint-Gobain or Modi Guard glass. Track not stated.",1],decor:["Aristo glass sliding doors, C profile. Glass type not stated.",1],oriva:["Glass as per design. Sliding track not stated.",1],nipun:["Doors not described",1],classic:["Aristo named, but the terms charge it as an extra. Glass not stated.",1]}},
+  {id:"channel", label:"Drawer channels", q:"Which brand and type of drawer channels are used? What weight can they carry?", v:{dlife:["Hafele or Hettich, soft-close",0],elevated:["Ebco or Nimmi, soft-close. Which one?",1],william:["Nimmi telescopic, soft-close",0],naisthika:["Nimmi, soft-close",0],infinite:["Ebco or Nimmi, soft-close. Which one?",1],decor:["Hettich telescopic, soft-close",0],oriva:["Hettich, soft-close",0],nipun:["Hettich. Type and soft-close not stated.",1],classic:["Hafele, or Ebco and Nimmi. Which one?",1],faithwood:["Hettich, Ebco or equivalent, soft-close. Which one?",1]}},
+  {id:"sliding", label:"Sliding wardrobe system", q:"For the master wardrobe, which brand is the sliding track and profile, and which glass is used?", v:{dlife:["Hinged doors quoted",1],elevated:["Lacquered glass. Track and glass brand not stated.",1],william:["Openable doors quoted. Aristo sliding is extra.",1],greenview:["Burlin profile, Saint-Gobain lacquered glass",0],naisthika:["Laminate shutters quoted. Sliding not mentioned.",1],infinite:["Saint-Gobain or Modi Guard glass. Track not stated.",1],decor:["Aristo glass sliding doors, C profile. Glass type not stated.",1],oriva:["Glass as per design. Sliding track not stated.",1],nipun:["Aristo glass sliding doors, Hettich tracks. Glass type not stated.",1],classic:["Aristo named, but the terms charge it as an extra. Glass not stated.",1],faithwood:["Aristo sliding doors. Glass not stated.",1]}},
   {id:"murphy", label:"Murphy bed mechanism", q:"Which brand is the Murphy (fold-down) bed mechanism, what weight can it take, and what is its warranty?", v:{}},
-  {id:"bedbox", label:"Bed storage", q:"What board are the beds made of, and is the storage by drawer or hydraulic lift? Which brand of lift?", v:{dlife:["Beds removed from the revised quote",1],elevated:["Veneer finish. Storage type not stated.",1],greenview:["Hydraulic lift. Brand not stated.",1],naisthika:["Bed with storage. Type not stated.",1],infinite:["No beds quoted",1],decor:["Hydraulic lift with storage. Board and lift brand not stated.",1],oriva:["18 mm Gurjan plywood. Storage type not stated.",1],nipun:["Bed with storage. Type not stated.",1],classic:["Hydraulic lift for two beds. Lift brand not stated.",1]}}
+  {id:"bedbox", label:"Bed storage", q:"What board are the beds made of, and is the storage by drawer or hydraulic lift? Which brand of lift?", v:{dlife:["Fibreboard, without drawers. No storage mentioned.",1],elevated:["Veneer finish. Storage type not stated.",1],greenview:["Hydraulic lift. Brand not stated.",1],naisthika:["Bed with storage. Type not stated.",1],infinite:["No beds quoted",1],decor:["Hydraulic lift with storage. Board and lift brand not stated.",1],oriva:["18 mm Gurjan plywood. Storage type not stated.",1],nipun:["Bed with storage. Type not stated.",1],classic:["Hydraulic lift for two beds. Lift brand not stated.",1],faithwood:["Storage only at the sides is mentioned. Bed storage not stated.",1]}}
  ]},
  {group:"Ceiling, paint and electrical", rows:[
-  {id:"ceiling", label:"False ceiling", q:"Which brand of gypsum board and metal channel is used for the false ceiling?", v:{dlife:["Saint-Gobain gypsum with Gyproc channels",0],elevated:["Gyproc Saint-Gobain with Ultra channel",0],greenview:["Saint-Gobain gypsum with Ultra channels",0],naisthika:["Gyproc board with Ultra channels",0],infinite:["Gyproc Saint-Gobain 12 mm with Ultra channels",0],nipun:["Saint-Gobain boards with Bright Ultra channels",0],classic:["Saint-Gobain gypsum with Ultra channels",0]}},
-  {id:"paint", label:"Paint", q:"Which paint brand and exact product name is used for the walls and the ceiling?", v:{dlife:["Asian premium emulsion",0],greenview:["Asian Paints premium. Product name not stated.",1],naisthika:["Asian Paints. Product name not stated.",1],infinite:["Not quoted",1],decor:["Asian Paints primer mentioned. Paint not stated.",1],oriva:["“Royal”. Brand not written.",1],nipun:["Birla putty, primer and 2 coats. Paint brand not stated.",1],classic:["“Plain”. Brand not stated.",1]}},
-  {id:"wire", label:"Wires and switches", q:"Which brand of wires and switches is used, and what wire thickness for the AC and kitchen points?", v:{naisthika:["Finolex wires. Switches not stated.",1],infinite:["Polycab or Finolex wires, for the ceiling only.",1],decor:["Finolex wires. Switches not stated.",1],nipun:["Finolex wires, Sudhakar pipes. Switches not stated.",1],classic:["Finolex wires on the price page, Finolex or Polycab in the terms. Switch brand not stated.",1]}},
-  {id:"light", label:"Lights", q:"Which brand and wattage are the COB, profile and strip lights, and what is their warranty?", v:{dlife:["12 W; Crompton, LUM, Luker or Philips",1],greenview:["Havells. Wattage not stated.",1],infinite:["Philips, Wipro or Crompton. Profile lights unbranded.",1],decor:["42 lights and 40 profile lights. Brand and wattage not stated.",1],nipun:["Philips round lights. Wattage and profile light brand not stated.",1],classic:["“ASE lights”. Brand and wattage not stated.",1]}}
+  {id:"ceiling", label:"False ceiling", q:"Which brand of gypsum board and metal channel is used for the false ceiling?", v:{dlife:["Saint-Gobain gypsum with Gyproc channels",0],elevated:["Gyproc Saint-Gobain with Ultra channel",0],greenview:["Saint-Gobain gypsum with Ultra channels",0],naisthika:["Gyproc board with Ultra channels",0],infinite:["Gyproc Saint-Gobain 12 mm with Ultra channels",0],nipun:["Saint-Gobain boards with Bright Ultra channels",0],classic:["Saint-Gobain gypsum with Ultra channels",0],faithwood:["Gyproc or Saint-Gobain 12 mm with 0.5 mm channels",0]}},
+  {id:"paint", label:"Paint", q:"Which paint brand and exact product name is used for the walls and the ceiling?", v:{dlife:["Asian premium emulsion",0],greenview:["Asian Paints premium. Product name not stated.",1],naisthika:["Asian Paints. Product name not stated.",1],infinite:["Not quoted",1],decor:["Asian Paints primer mentioned. Paint not stated.",1],oriva:["“Royal”. Brand not written.",1],nipun:["Apcolite, 2 coats",0],classic:["“Plain”. Brand not stated.",1],faithwood:["Asian Paints. Product name not stated.",1]}},
+  {id:"wire", label:"Wires and switches", q:"Which brand of wires and switches is used, and what wire thickness for the AC and kitchen points?", v:{naisthika:["Finolex wires. Switches not stated.",1],infinite:["Polycab or Finolex wires, for the ceiling only.",1],decor:["Finolex wires. Switches not stated.",1],nipun:["Finolex wires, Sudhakar pipes. Switches not stated.",1],classic:["Finolex wires on the price page, Finolex or Polycab in the terms. Switch brand not stated.",1],faithwood:["Finolex or Polycab. Switches not stated.",1]}},
+  {id:"light", label:"Lights", q:"Which brand and wattage are the COB, profile and strip lights, and what is their warranty?", v:{dlife:["12 W; Crompton, LUM, Luker or Philips",1],greenview:["Havells. Wattage not stated.",1],infinite:["Philips, Wipro or Crompton. Profile lights unbranded.",1],decor:["42 lights and 40 profile lights. Brand and wattage not stated.",1],nipun:["Philips round lights. Wattage and profile light brand not stated.",1],classic:["“ASE lights”. Brand and wattage not stated.",1],faithwood:["Wipro: 18 W COB, 15 W panel, 3 W spot. Profile light brand and warranty not stated.",1]}}
  ]}
 ],
 
@@ -625,14 +696,15 @@ questions: {
   "Please share photos and a contact for two finished flats that I can visit."
  ],
  dlife: [
-  ["I will choose the countertops and tiles separately. Please take the two granite counters out of your quote.", "",1],
+  ["Your 31 December quote no longer has the tall pantry cabinet and its loft. Was that on purpose? What do they cost now?", "They were ₹52,871 before GST in the 29 December quote.",1],
+  ["What would the king bed cost with storage?", "Both beds are quoted without storage.",1],
   ["Your revised estimate is valid only until 31 December. Will you hold the same price and the ₹30,000 discount after that?", "The 30% factory discount may lapse too.",1],
   ["Painting is 972 sq ft, the same as the ceiling. Does it include all the walls?", "Wall painting looks excluded.",1],
   ["What would the master wardrobe cost with sliding lacquered glass doors?", "They quoted hinged laminate.",1],
   ["What would the wardrobes cost in BWP Gurjan plywood instead of D-HFB?", "Makes it comparable with the other vendors.",1],
   ["Can the ceiling price include the curved cove design and strip lights in the hall?", "Quote says plain ceiling.",2],
   ["Can we hold back at least 10% until handover instead of ₹20,000?", "₹20,000 is about 1% of the bill.",2],
-  ["Please show the curtains, pelmets and balcony cabinets as a separate optional quote.", "",2]
+  ["Please show the two balcony cabinets (₹16,924 before GST) as a separate optional quote.", "",2]
  ],
  elevated: [
   ["Several items say “veneer / laminate”. Which one is priced for each item?", "The two differ in cost.",1],
@@ -746,18 +818,21 @@ questions: {
  ],
  nipun: [
   ["I will choose the countertops and tiles separately. Please take the ₹55,000 for granite and tiles out of your quote.", "",1],
-  ["Please write in the quote that ₹15,60,570 includes GST, and confirm I will get a GST bill.","GST is not mentioned. 18% would add about ₹2.8 lakh.",1],
+  ["Please write in the quote that ₹17,00,770 includes GST, and confirm I will get a GST bill.","GST is still not mentioned. 18% would add about ₹3.06 lakh.",1],
+  ["Your revised quote has two painting lines, ₹35,000 and ₹29,000, and both include 2 coats of paint. Does the second replace part of the first?","It could take off up to ₹29,000.",1],
+  ["Your revised quote still does not list what you told me is included: full main door design, guest mural and mirror, office shelves, glass work, transport and floor protection. Please add them in writing.","",1],
+  ["What does the ₹20,000 for Hettich cover: only the master wardrobe, or drawer channels and hinges in every room?","The material list still says Ebco.",1],
+  ["Are the Aristo doors three sliding panels in lacquered glass, as in the design?","The quote only says “Aristo glass sliding doors”.",1],
+  ["Where does the 300 sq ft PVC ceiling go? Can you match ₹120 per sq ft?","₹150 per sq ft is quoted.",2],
   ["You list two variants, Basic with Gurjan plywood and Mid with Century Sainik. Which one is priced for each item, and is it IS 710 grade?","The rates are ₹1,250, ₹1,300 and ₹1,400, with no variant named.",1],
-  ["Does the master wardrobe price include three sliding lacquered glass doors? Which track and glass?","At ₹1,300 per sq ft it is probably for laminate doors.",1],
   ["Which glass and mirrors are included? Your payment terms mention glass work, but there is no price for it.","",1],
   ["The three headboards cost ₹41,600. Do they include the cushion? What is the price without them?","You plan to get the headboard cushion from a separate vendor.",1],
   ["The main door panelling is only 24 sq ft. What will the full design cost, with the textured wall and name board?","Most others bill 90 to 120 sq ft.",1],
   ["How many lights, profile lights and electrical points are in the ₹89,000?","",1],
   ["Does the 1,120 sq ft false ceiling cover every room, with the curved cove design in the hall?","The quote says plain ceiling.",1],
-  ["Is the ₹35,000 painting for all walls and ceilings? Which paint brand and product?","It is the lowest full painting price.",1],
+  ["Is the ₹35,000 painting for all walls and ceilings? Which paint brand and product?","",1],
   ["Is the Murphy bed mechanism included in the ₹1,23,750 wardrobe? Which brand, and what warranty?","",1],
   ["Where does the ₹5,000 wallpaper go? It is listed in the master bedroom but labelled living area sofa back wall.","",2],
-  ["Is the 17.8 ft arch panelling for the kitchen entrance? What will the wash basin arch cost?","The design has both.",1],
   ["Can the glass be fixed before the last 10% is paid?","Their terms fix it only after the final payment.",2],
   ["Will the price change after you measure the site? How many days will the work take?","Neither is mentioned.",2],
   ["Who takes away the debris, and what will transport to the 9th floor cost?","They pack debris but do not dispose of it.",2]
@@ -779,6 +854,25 @@ questions: {
   ["Please show the ₹60,000 swing and the ₹52,800 sofa background as separate optional items.","",2],
   ["How many days will the work take, and what exactly does the 10-year warranty cover?","No timeline is given.",2],
   ["Please add a date and validity to the quote.","",2]
+ ],
+ faithwood: [
+  ["Your quote says 18% GST is extra. Is ₹25,26,350 the final price including GST, with a GST bill? Please correct it in writing.","18% would add about ₹4.5 lakh.",1],
+  ["I will choose the countertops and tiles separately. Please take the ₹1,40,500 for quartz and tiles out of your quote.","",1],
+  ["Does the 110 sq ft of kitchen base cabinets include the pantry, the oven tower and the breakfast counter?","None is listed, and most others bill 57 to 81 sq ft of base cabinets.",1],
+  ["Are the kitchen base shutters acrylic or laminate? The title and the description differ.","",1],
+  ["The Murphy bed line is only an accessory for ₹35,000. Is the bed itself inside the 90 sq ft wardrobe? Which brand is the mechanism?","",1],
+  ["Are the Aristo doors three sliding panels in lacquered glass?","The quote only says “as per selection”.",1],
+  ["Why are the hinged wardrobes ₹1,850 per sq ft with 16 mm plywood? What is your price with 18 mm IS 710 plywood?","Most local vendors charge ₹1,200 to ₹1,550.",1],
+  ["Please write one brand and grade each for plywood, laminate and hardware, without “or any equivalent”.","",1],
+  ["Does the main door price include the wall panelling around the door, the textured wall and the name board?","It reads as refinishing the door only.",1],
+  ["Which walls does the 350 sq ft of texture or wallpaper cover? Does it include the palm and blossom murals?","",1],
+  ["What will the wash basin arch and the two office shelves cost?","Neither is listed.",1],
+  ["The wiring covers only the false ceiling. What will wardrobe, kitchen and TV points cost?","",1],
+  ["What will moving the material into the flat cost? Can you fix the amount now?","It is charged at actual cost.",1],
+  ["You call this tentative, with a final bill on actual work. Can you measure the site now and give a fixed price?","",1],
+  ["Please show the curtains, blinds, fans, sink and sofa wall as separate optional items.","Curtains and blinds alone are ₹1,36,250.",2],
+  ["95% is due once the material reaches the site. Can we pay part of it after installation, and hold 10% until handover?","",2],
+  ["Please list the warranty for each material and for workmanship.","The quote says 2 to 10 years.",2]
  ]
 }
 };
